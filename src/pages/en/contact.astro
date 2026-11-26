@@ -1,0 +1,22 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'en';
+---
+<PageLayout title={`Contact – ${SITE_NAMES[lang]}`} description="Write to the publisher of Visa by Income: report a visa threshold or fee that has changed, a rule summed up wrongly, a question about the method, or embed the checker." lang={lang} noindex={true} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Contact</h1>
+    <p>One address, read every week: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We are not a consulate or a migration agent and cannot file or follow an application for you: that is done with the consulate or the immigration office.</p>
+    <h2>Reporting an error</h2>
+    <p>Send the link of the official page that shows a different figure, or the calculator link, which holds only your choices. Please send no passport number or personal details: we do not need them. The procedure is in the <a href={route('editorial', lang)}>editorial policy</a>.</p>
+    <h2>What we cannot do</h2>
+    <p>We give no legal or tax advice and recommend no provider. For your own case, ask the consulate, an immigration lawyer or a tax adviser.</p>
+    <h2>Embedding the calculator</h2>
+    <p>Relocation guides, expat communities, relocation services: the visa checker can be embedded for free. The code is on <a href={route('widget', lang)}>Embed the visa checker</a>.</p>
+    <h2>Publisher</h2>
+    <LegalIdentity lang={lang} />
+    <p>{AUTHOR_NAME} is responsible for the content of {SITE_NAMES[lang]}; full details are in the <a href={route('terms', lang)}>legal notice</a>. Updated: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

@@ -1,0 +1,22 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'en';
+---
+<PageLayout title={`Editorial policy – ${SITE_NAMES[lang]}`} description="How Visa by Income chooses its sources, checks every visa threshold before publication, dates each amount, rereads the official texts and corrects an error once reported." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Editorial policy and corrections</h1>
+    <p>A wrong threshold can make someone apply and be refused, or give up on a visa they could get. Here is how we choose our figures and what we do when one is wrong.</p>
+    <h2>Responsibility</h2><p>{AUTHOR_NAME} answers for every threshold and every rule summed up here. A figure that does not match its source can be reported to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    <h2>Only official sources</h2>
+    <p>Thresholds and fees come from official texts and pages: Spain's Official State Gazette (BOE) and ministries, Portugal's Diário da República and visa portal, Italian, Mexican and Thai consulates, Croatia's Ministry of the Interior, Malaysia's MDEC, Thailand Privilege and the UAE government portal. No figure comes from a migration agent, a forum or a news article. Where a consulate sets its own figure, we name the consulate.</p>
+    <h2>No recommended provider</h2><p>We recommend no migration agent, lawyer or insurer, and none has paid to appear here.</p>
+    <h2>Checks before publication</h2><p>Every threshold is a test in the code; an update that changes a figure without changing its test is blocked.</p>
+    <h2>Update schedule</h2><p>Sources are reread at least every three months and whenever a government announces a change; the date read is shown on every page.</p>
+    <h2>Handling errors</h2>
+    <ol><li>Check against the official text.</li><li>Fix the data file and add a test.</li><li>Show the new date on the pages concerned.</li></ol>
+    <h2>Independence</h2><p>No commercial link with any government, agent, lawyer or insurer. Any such link would be stated plainly.</p>
+    <p>See also the <a href={route('method', lang)}>method</a>. Version: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

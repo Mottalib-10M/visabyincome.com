@@ -1,0 +1,34 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { AUTHOR_NAME, CLARITY_ID, CONTACT_EMAIL, GA4_ID, LAST_UPDATED, LEGAL, SITE_NAMES, SITE_URL } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'en';
+---
+<PageLayout title={`Legal notice – ${SITE_NAMES[lang]}`} description="Legal notice of Visa by Income: publisher, director of publication, host, purpose of the site, official visa data reused and its terms, and the limits of liability." lang={lang} noindex={true} breadcrumbs={[{ label: 'Legal notice' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Legal notice</h1>
+    <p>Information under article 6 of French law no. 2004-575 of 21 June 2004 (LCEN), the publisher being established in France.</p>
+    <h2>Publisher</h2>
+    <LegalIdentity lang={lang} />
+    <p>Director of publication: {AUTHOR_NAME}, address as above, for the content on {SITE_URL}.</p>
+    <h2>Host</h2>
+    <LegalIdentity mode="hosting" lang={lang} />
+    <h2>Purpose of the site and no advice</h2>
+    <p>The site compares, free of charge and from the visitor’s figures, income with the official thresholds of residence visas that need no investment. It is not a government service, not a migration agent and gives no legal or tax advice: the official text and the consulate’s decision always prevail. The site files nothing and puts no one in touch with any provider.</p>
+    <h2>Reused data</h2>
+    <p>Thresholds, fees and short descriptions of procedures from Spain's Official State Gazette (BOE) and ministries, Portugal's Diário da República and visa portal, Italian, Mexican and Thai consulates, Croatia's Ministry of the Interior, Malaysia's MDEC, Thailand Privilege and the UAE government portal, and the euro reference rates of the European Central Bank, each cited with a link and the date read. Official material is reused as short factual quotations, under the terms of each government’s copyright notice.</p>
+    <h2>Limits of liability</h2>
+    <p>Data is read automatically and checked, with no guarantee of being error-free or always available. The publisher cannot be held liable for a decision taken solely on the basis of a threshold, fee or date shown here. Errors can be reported through the <a href={route('contact', lang)}>contact</a> page.</p>
+    <h2>Intellectual property</h2>
+    <p>Text, graphics and code are protected and remain the publisher’s property; short quotations are allowed with a link to the original page.</p>
+    <h2>Embedding the tool</h2><p>The visa checker can be embedded free as an iframe, keeping the visible link: see the <a href={route('widget', lang)}>embed page</a>.</p>
+    {/* gen-legal-pages:terms */}
+    <h2>Personal data and cookies</h2>
+    {GA4_ID ? (<p>What you type in the calculators stays in your browser. The site sets Google Analytics audience measurement cookies (<code>_ga</code>, <code>_ga_{GA4_ID.replace('G-', '')}</code>, 13 months at most), with no advertising{CLARITY_ID && '; page stability is monitored with Microsoft Clarity, cookie-free'}. Details, legal basis and how to object: <a href={route('privacy', lang)}>privacy policy</a> and <a href={route('cookies', lang)}>cookies</a> page.</p>) : (<p>What you type in the calculators stays in your browser and the site sets no cookies{CLARITY_ID && '; page stability is monitored anonymously with Microsoft Clarity, cookie-free'}. See the <a href={route('privacy', lang)}>privacy policy</a> and the <a href={route('cookies', lang)}>cookies</a> page.</p>)}
+    {/* /gen-legal-pages:terms */}
+    <h2>Reporting</h2><p>Unlawful content: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>, with the page address and the reason.</p>
+    <h2>Consumer dispute resolution</h2><p>We are neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board.</p>
+    <p>Updated: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

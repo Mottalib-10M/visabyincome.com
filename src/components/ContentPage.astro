@@ -1,0 +1,45 @@
+---
+/**
+ * Render of a page defined in `src/content/pages/`. Order (§5, §9.3, §21): H1 and standfirst, the page's own tool
+ * (one spec of lib/mini-specs.ts, used on this page only), the quotable block, then the background text folded.
+ * FAQ, related pages, sources and author box come from PageLayout, the FAQ shown and marked up from the same list (§7).
+ */
+import PageLayout from '../layouts/PageLayout.astro';
+import MiniSim from './calc/MiniSim';
+import Clamp from './Clamp.astro';
+import Fold from './Fold.astro';
+import { route, ROUTES, type Locale } from '../i18n/routes';
+import { label } from '../i18n/nav';
+import { t } from '../i18n/ui';
+import { pageById } from '../lib/guides';
+import { helpers } from '../lib/helpers';
+import { P } from '../lib/engine/params';
+import { articleSchema, faqSchema, breadcrumbSchema, webPageSchema, webApplicationSchema } from '../lib/seo';
+import { AUTHOR_NAME } from '../data/site-config';
+import type { PageDef } from '../lib/guide-types';
+interface Props { page: PageDef; lang: Locale }
+const { page, lang } = Astro.props;
+const x = page[lang];
+const ui = t(lang);
+const path = route(page.id, lang);
+const H = helpers(lang);
+const resume = x.resume(H);
+const faqs = x.faqs(H);
+const jsonLd = [articleSchema({ title: x.h1, description: x.description, path, lang }), webPageSchema({ name: x.h1, description: x.description, path, lang }), breadcrumbSchema([{ name: ui.breadcrumbHome, path: route('home', lang) }, { name: x.nav, path }]), webApplicationSchema({ name: x.h1, description: x.description, path, lang })];
+if (faqs.length) jsonLd.push(faqSchema(faqs, lang));
+const related = page.related.filter((id) => ROUTES.some((r) => r.id === id)).map((id) => ({ href: route(id, lang), name: label(id, lang), description: pageById(id)?.[lang].card ?? '' }));
+const sources = page.sources.map((k) => ({ name: P.sources[k].label[lang], url: P.sources[k].url }));
+const methodHref = route('method', lang);
+const cible = page.miniHref ?? 'home';
+const miniHref = ROUTES.some((r) => r.id === cible) && cible !== page.id ? route(cible, lang) : undefined;
+---
+<PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[{ label: x.nav }]} hero={{ h1: x.h1, intro: typeof x.intro === 'function' ? x.intro(H) : x.intro }}>
+  <article>
+    <div id="outil" data-outil class="mb-4 scroll-mt-24">
+      <MiniSim client:load kind={page.mini} lang={lang} href={miniHref} idPrefix={`o-${page.id}`} />
+    </div>
+    <Clamp text={resume} lang={lang} id={`clamp-${page.id}`} sentences={1} class="mb-3 mt-6" />
+    <p class="mb-8 text-sm text-navy-700">Site published by <a href={route('about', lang)} class="underline hover:text-navy-900">{AUTHOR_NAME}</a> (the company that runs this site), independent of every government and migration agent · <a href={route('editorial', lang)} class="underline hover:text-navy-900">{ui.editorialPolicy}</a> · <a href={methodHref} class="underline hover:text-navy-900">{label('method', lang)}</a></p>
+    <Fold html={x.body(H)} />
+  </article>
+</PageLayout>

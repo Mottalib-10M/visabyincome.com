@@ -1,0 +1,25 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, AUTHOR_ROLE } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { personSchema, organizationSchema, breadcrumbSchema, profilePageSchema } from '../../lib/seo';
+import { displayDate } from '../../lib/format';
+import { P } from '../../lib/engine/params';
+const lang = 'en';
+---
+<PageLayout title="Visa by Income: Who Publishes It and Why It Exists Today" description="Who publishes Visa by Income, why an independent checker of official visa income thresholds exists, where each figure comes from, and how to report an error." lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'About', path: route('about', lang) }])]} breadcrumbs={[{ label: 'About' }]} hero={{ h1: 'About Visa by Income', intro: 'An independent checker of official visa income thresholds, published by Radif Partners.' }}>
+  <div class="prose prose-slate max-w-none">
+    <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
+    <p>Visa by Income is published by Radif Partners. It answers a question that sounds simple and rarely gets a straight answer: does my income, for my household, reach the official threshold of a residence visa that needs no investment?</p>
+    <h2>Why this site exists</h2>
+    <p>Search for a digital nomad or retirement visa and you mostly find migration agents and law firms. Their pages often quote last year's threshold, round it, or leave out what a spouse or child adds. Official texts give the rule, but in Spanish, Portuguese or Croatian, and often as a percentage of a wage you have to look up. We read the texts, work out the figure for your household, date it, and show the source.</p>
+    <h2>Where the figures come from</h2>
+    <p>From Spain's Official State Gazette (BOE) and ministries, Portugal's Diário da República and visa portal, Italian, Mexican and Thai consulates, Croatia's Ministry of the Interior, Malaysia's MDEC, Thailand Privilege and the UAE government portal, read on {displayDate(P.retrieved_at, 'en-GB')} and cited on every page. The calculation is set out in the <a href={route('method', lang)}>method</a>.</p>
+    <h2>What we are not</h2>
+    <p>Radif Partners is not a government body, a migration agent or a law firm. We file no application, sell no service, take no referral fee and ask for no contact details. Nothing here is legal or tax advice: the consulate or immigration office always decides.</p>
+    <h2>Funding and data</h2>
+    <p>The site is free and needs no sign-up. The calculator runs in your browser: nothing you type is sent to us. If advertising ever appears, it will never sit above the calculator or be presented as advice.</p>
+    <h2>Write to us</h2>
+    <p>A threshold has changed, a rule is summed up wrongly: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. See also the <a href={route('editorial', lang)}>editorial policy</a> and the <a href={route('terms', lang)}>legal notice</a>.</p>
+  </div>
+</PageLayout>

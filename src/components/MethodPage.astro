@@ -1,0 +1,56 @@
+---
+/** Method and sources (trust page, RECETTE §8.2): what we read, how each threshold is worked out, the tests, the limits. */
+import PageLayout from '../layouts/PageLayout.astro';
+import { route, type Locale } from '../i18n/routes';
+import { P } from '../lib/engine/params';
+import * as M from '../lib/engine/index';
+import { displayDate } from '../lib/format';
+import { breadcrumbSchema, webPageSchema } from '../lib/seo';
+import { CONTACT_EMAIL } from '../data/site-config';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const d = (iso: string) => displayDate(iso, 'en-GB');
+const title = 'Method: How We Read Visa Income Thresholds and Fees';
+const description = 'How Visa by Income works: the official texts we read, how each threshold is worked out for a household, the exchange rates, the tests and what we leave out.';
+const h1 = 'Method and sources';
+const path = route('method', lang);
+const sources = Object.values(P.sources);
+const dnv2 = M.esDnv('2026', 2);
+const nlv1 = M.esNlv(1);
+const hr1 = M.hrNomad(12, 1);
+---
+<PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]} hero={{ h1, intro: `Every threshold on this site comes from a government text or a consulate sheet we read ourselves, last on ${d(P.retrieved_at)}.` }}>
+  <div class="prose prose-slate max-w-none">
+    <p>Visa by Income answers one question per page: does this income, for this household, reach the official threshold of this visa? Every amount sits in one data file, <code>src/data/params-2026.json</code>. No page types a threshold by hand: each one is drawn from that file when the site is built, and the calculators use the same file.</p>
+    <h2>1. What counts as a source</h2>
+    <p>Only a government text or page: an official gazette (Spain's BOE, Portugal's Diário da República), a ministry, a consulate or embassy, an immigration authority, or a state agency such as Malaysia's MDEC or the company that runs Thailand Privilege for the Tourism Authority of Thailand. Law firms, agents and blogs are never a source, even when they are right. When two official sources disagree, we show both and say which one the calculator uses.</p>
+    <h2>2. What we leave out</h2>
+    <p>A programme gets a page only when its threshold has been read on such a source. On {d(P.retrieved_at)} we could not read the official pages for Panama, the Philippines, Greece, Costa Rica's retirement routes or Malaysia's MM2H amounts, so those programmes have no page here yet. Programmes that require an investment (golden visas, citizenship by investment) are outside the site.</p>
+    <h2>3. How a household threshold is worked out</h2>
+    <ul>
+      <li>Spain, digital nomad visa: 200% of the monthly minimum wage for the applicant, 75% for the first family member, 25% for each further one. A couple in 2026: {M.money(dnv2.main)} + {M.money(dnv2.first)} = {M.money(dnv2.monthly)} a month. We use the wage paid 14 times a year, as the decree sets it, and also show the 12-month spread some consulates use.</li>
+      <li>Spain, non-lucrative visa: 400% of the IPREM index for the applicant, 100% per family member, times the months of the permit. A couple for the first year: {M.money(nlv1.monthly)} × 12 = {M.money(nlv1.total)}.</li>
+      <li>Croatia: 2.5 times the average net wage, plus 10% of that wage per family member. A couple: {M.money(hr1.monthly)} a month.</li>
+      <li>Elsewhere the official sheet gives one figure per applicant; we never invent a family add-on the source does not state.</li>
+    </ul>
+    <h2>4. Currencies</h2>
+    <p>Thresholds stay in the currency the state sets. Comparison tools convert them to euros at the European Central Bank reference rate of {d(P.fx.date)} (US$ {P.fx.USD}, MX$ {P.fx.MXN}, RM {P.fx.MYR}, {P.fx.THB} baht for one euro). UAE dirham amounts are never converted: enter them in dirhams.</p>
+    <h2>5. Dates</h2>
+    <p>Deadlines are counted in calendar months: one month after 15 January is 15 February, and one month after 31 January is the last day of February. The calculators do not move a deadline that falls on a weekend; offices may.</p>
+    <h2>6. Tests</h2>
+    <p>Every threshold and date the calculators give is checked by automated tests against figures worked out by hand from the texts: the minimum wages of 2026 and 2027, the IPREM, Croatia's monthly and lump sums, Malaysia's fees, Mexico's consulate figures, the UAE retirement conditions. A failing test blocks publication.</p>
+    <h2>What the site does not do</h2>
+    <ul>
+      <li>It gives no legal or tax advice and does not say which country suits you.</li>
+      <li>It files nothing: every application is made with the consulate or the immigration office.</li>
+      <li>It does not cover work visas sponsored by an employer in the country, student visas or family reunification.</li>
+    </ul>
+    <h2>2027 figures</h2>
+    <p>Spain's minimum wage for 2027 is published (Royal Decree 1013/2026) and is used where you choose 2027. Portugal's 2027 minimum wage was not published on {d(P.retrieved_at)}.</p>
+    <h2>Updates and errors</h2>
+    <p>Each source is reread at least every three months and on every announced change. An error reported to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> is checked against the official text, fixed and turned into a test. See the <a href={route('editorial', lang)}>editorial policy</a>.</p>
+    <h2>All sources</h2>
+    <ul>{sources.map((s) => <li><a href={s.url} rel="nofollow noopener" target="_blank">{s.label.en}</a></li>)}</ul>
+    <p class="text-sm text-navy-700">Sources read on <time datetime={P.retrieved_at}>{d(P.retrieved_at)}</time>.</p>
+  </div>
+</PageLayout>

@@ -1,0 +1,15 @@
+---
+/** Background text under the result (trame 2026-11-25): each H2 section folded in a closed <details>, its text kept in
+ *  the HTML (indexed); text before the first H2 stays open. Same pattern as taxratesbystate.com (RECETTE §26). */
+interface Props { html: string }
+const sections = Astro.props.html.split(/(?=<h2>)/).map((sec) => {
+  const m = sec.match(/^<h2>([\s\S]*?)<\/h2>([\s\S]*)$/);
+  return { title: m ? m[1] : null, html: m ? m[2] : sec };
+});
+---
+<div>
+  {sections.some((f) => f.title) && <p class="mb-1 text-sm text-navy-700">More detail, one topic at a time: tap « Open » on the topic you need.</p>}
+  {sections.map((f) => f.title
+    ? <details class="fold not-prose"><summary><h2 class="fold-h" set:html={f.title} /></summary><div class="prose prose-slate max-w-none pb-4"><Fragment set:html={f.html} /></div></details>
+    : <div class="prose prose-slate max-w-none"><Fragment set:html={f.html} /></div>)}
+</div>

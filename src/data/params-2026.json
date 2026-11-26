@@ -1,0 +1,402 @@
+{
+ "_lisezmoi": "Tous les paramètres légaux du site vivent ici — jamais en dur dans le code (RECETTE-SITE.md §4). Renommer en params-<année>.json à chaque millésime. Chaque valeur doit être relue sur la source officielle citée avant d'être écrite, et retrieved_at mis à jour ce jour-là. Chaque source porte \"published\" (date de publication de la page ou du texte, omise si la source n'en affiche pas : le site écrit alors « sans date ») ; \"retrieved\" la date de lecture si elle diffère de retrieved_at (MASTERFACTORY §17.9). Le gabarit part avec \"sources\": {} (aucune fausse adresse : les URL fictives exemple.gouv.xx étaient signalées par check-sources, 2026-11-25) ; ajouter une entrée par source sur le modèle de _modele_source, adresse https réelle de la page officielle.",
+ "year": 2026,
+ "retrieved_at": "2026-11-26",
+ "valid_from": "2026-01-01",
+ "valid_to": "2026-12-31",
+ "sources": {
+  "esSmi2026": {
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-3815",
+   "label": {
+    "en": "BOE: Royal Decree 126/2026 fixing the minimum wage (SMI) for 2026"
+   },
+   "published": "2026-02-19"
+  },
+  "esSmi2027": {
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-24189",
+   "label": {
+    "en": "BOE: Royal Decree 1013/2026 fixing the minimum wage (SMI) for 2027"
+   },
+   "published": "2026-11-19"
+  },
+  "esIprem": {
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-22128",
+   "label": {
+    "en": "BOE: Law 31/2022, 90th additional provision (IPREM), still in force while no new budget is passed"
+   },
+   "published": "2022-12-24"
+  },
+  "esLey14": {
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2013-10074",
+   "label": {
+    "en": "BOE: Law 14/2013, articles 74 bis to 74 quinquies (international telework)"
+   }
+  },
+  "esUge": {
+   "url": "https://bibliovirtual.inclusion.gob.es/documents/d/unidadgrandesempresas/nomadas-digitales-faqs-espanol",
+   "label": {
+    "en": "Ministry of Inclusion, Large Companies Unit: FAQ on international teleworker residence"
+   }
+  },
+  "esCanberra": {
+   "url": "https://www.exteriores.gob.es/Embajadas/canberra/en/ServiciosConsulares/Paginas/Consular/Visa-for-digital-nomads.aspx",
+   "label": {
+    "en": "Embassy of Spain in Canberra: Visa for digital nomads"
+   }
+  },
+  "esRd1155": {
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2024-24099",
+   "label": {
+    "en": "BOE: Royal Decree 1155/2024, Immigration Regulation (consolidated, amended by Royal Decree 316/2026)"
+   },
+   "published": "2024-11-20"
+  },
+  "esLondonNlv": {
+   "url": "https://www.exteriores.gob.es/Consulados/londres/en/ServiciosConsulares/Paginas/Consular/Visado-de-residencia-no-lucrativa.aspx",
+   "label": {
+    "en": "Consulate General of Spain in London: Non-lucrative residence visa"
+   },
+   "published": "2026-07-06"
+  },
+  "esIrpf": {
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+   "label": {
+    "en": "BOE: Law 35/2006 on personal income tax, article 93 (special regime for inbound workers)"
+   }
+  },
+  "ptRmmg": {
+   "url": "https://files.diariodarepublica.pt/1s/2025/12/24900/0001400016.pdf",
+   "label": {
+    "en": "Diário da República: Decree-Law 139/2025, guaranteed minimum monthly wage for 2026"
+   },
+   "published": "2025-12-29"
+  },
+  "ptMneResidency": {
+   "url": "https://vistos.mne.gov.pt/en/national-visas/necessary-documentation/residency",
+   "label": {
+    "en": "Portuguese Ministry of Foreign Affairs: residence visas, required documents"
+   }
+  },
+  "ptMneFees": {
+   "url": "https://vistos.mne.gov.pt/en/national-visas/general-information/fees",
+   "label": {
+    "en": "Portuguese Ministry of Foreign Affairs: national visa fees"
+   }
+  },
+  "ptEbf58a": {
+   "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/bf_rep/Pages/ebf58a.aspx",
+   "label": {
+    "en": "Portal das Finanças: Tax Benefits Statute, article 58-A (IFICI regime)"
+   }
+  },
+  "itLondon": {
+   "url": "https://conslondra.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/digital-nomad-visa-for-self-employed-only/",
+   "label": {
+    "en": "Consulate General of Italy in London: Digital nomad visa"
+   }
+  },
+  "itAdelaide": {
+   "url": "https://consadelaide.esteri.it/wp-content/uploads/2026/08/2026.08.14_Visto-nazionale_checklist_Residenza-elettiva.pdf",
+   "label": {
+    "en": "Consulate of Italy in Adelaide: elective residence visa checklist"
+   },
+   "published": "2026-08-14"
+  },
+  "hrMup": {
+   "url": "https://mup.gov.hr/aliens-281621/stay-and-work/temporary-stay-of-digital-nomads/286833",
+   "label": {
+    "en": "Croatian Ministry of the Interior: Temporary stay of digital nomads"
+   }
+  },
+  "myDeRantau": {
+   "url": "https://www.mdec.my/api/media/file/DE-Rantau_Pass_FAQ_Version-11_%2029102026.pdf",
+   "label": {
+    "en": "MDEC (Malaysia Digital Economy Corporation): DE Rantau Pass FAQ, version 11.0"
+   },
+   "published": "2026-11-01"
+  },
+  "thDtv": {
+   "url": "https://image.mfa.go.th/mfa/0/n3gTFT2TOE/Visa_Requirements/Checklist_DTV.pdf",
+   "label": {
+    "en": "Royal Thai Embassy, Kuala Lumpur: checklist for the Destination Thailand Visa (DTV)"
+   },
+   "published": "2024-08-01"
+  },
+  "thOa": {
+   "url": "https://doha.thaiembassy.org/en/publicservice/retirement-long-stay-visa-non-immigrant-visa-o-a",
+   "label": {
+    "en": "Royal Thai Embassy, Doha: Retirement / long stay visa, Non-Immigrant O-A"
+   },
+   "published": "2024-04-12"
+  },
+  "thPrivilege": {
+   "url": "https://www.thailandprivilege.co.th/",
+   "label": {
+    "en": "Thailand Privilege Card Co. (state enterprise under the Tourism Authority of Thailand): membership packages"
+   }
+  },
+  "mxTemp": {
+   "url": "https://consulmex.sre.gob.mx/washington/images/2026/visas/esp/Residente_Temporal.pdf",
+   "label": {
+    "en": "Embassy of Mexico in Washington, consular section: temporary resident visa requirements (2026)"
+   }
+  },
+  "mxPerm": {
+   "url": "https://consulmex.sre.gob.mx/washington/images/2026/visas/esp/Residente_Permanente_Jubilado.pdf",
+   "label": {
+    "en": "Embassy of Mexico in Washington, consular section: permanent resident visa for retirees (2026)"
+   }
+  },
+  "aeRemote": {
+   "url": "https://u.ae/en/information-and-services/visa-and-emirates-id/Types-of-visas/Residence-visa/residence-visa-for-working-outside-the-uae",
+   "label": {
+    "en": "UAE Government portal: Residence visa for working outside the UAE"
+   },
+   "published": "2026-08-07"
+  },
+  "aeRetired": {
+   "url": "https://u.ae/en/information-and-services/visa-and-emirates-id/Types-of-visas/Residence-visa/residence-visa-for-the-retired",
+   "label": {
+    "en": "UAE Government portal: Residence visa for the retired"
+   },
+   "published": "2026-07-28"
+  },
+  "ecb": {
+   "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+   "label": {
+    "en": "European Central Bank: euro foreign exchange reference rates"
+   },
+   "published": "2026-11-26"
+  }
+ },
+ "_modele_source": {
+  "url": "<adresse https exacte de la page officielle>",
+  "label": {
+   "fr": "Administration — intitulé exact de la page ou du texte",
+   "en": "Authority — exact title of the page or legal text"
+  },
+  "published": "AAAA-MM-JJ"
+ },
+ "exemple": {
+  "_regle": "Un seul personnage d'exemple pour tout le site (2026-11-26, MASTERFACTORY §9.3) : chaque outil et chaque mini-simulateur part de ces valeurs (def: P.exemple.valeurs.<champ>), sur toutes les pages. Seule la valeur du seuil propre à la page change, et la mention d'exemple le dit. `description` : ce que suppose l'exemple, une phrase par langue (« Example for a single person earning £32,000 »).",
+  "description": {
+   "en": "Example for a married couple aged 56 and 54, no children, living on €4,000 a month (remote work or pension), with €250,000 saved, who arrive in January 2026"
+  },
+  "valeurs": {
+   "r": 4000,
+   "s": 250000,
+   "a": 56,
+   "f": 1,
+   "k": 0,
+   "ya": 2026,
+   "ma": 1
+  }
+ },
+ "fx": {
+  "date": "2026-11-26",
+  "USD": 1.0975,
+  "MXN": 21.5893,
+  "MYR": 4.519,
+  "THB": 37.386
+ },
+ "es": {
+  "smi": {
+   "2026": {
+    "month14": 1221,
+    "day": 40.7
+   },
+   "2027": {
+    "month14": 1286,
+    "day": 42.87
+   }
+  },
+  "iprem": {
+   "month": 600,
+   "year12": 7200,
+   "year14": 8400,
+   "note": "Law 31/2022 amounts, extended: no budget law for 2024, 2025 or 2026"
+  },
+  "dnv": {
+   "pctMain": 2.0,
+   "pctFirst": 0.75,
+   "pctOther": 0.25,
+   "fee": 73.26,
+   "visaMaxMonths": 12,
+   "permitMaxYears": 3,
+   "renewYears": 2,
+   "applyBeforeVisaEndDays": 60,
+   "minCompanyYears": 1,
+   "minRelationMonths": 3,
+   "minExperienceYears": 3,
+   "maxSpainSharePct": 20,
+   "canberra": {
+    "monthly": 2762.66,
+    "smiBasis": 1381.33,
+    "smiYear": 2025
+   }
+  },
+  "nlv": {
+   "pctMain": 4.0,
+   "pctMember": 1.0,
+   "initialYears": 1,
+   "renewYears": 2,
+   "renewWindowMonths": 2,
+   "graceMonths": 3,
+   "minDaysPerYear": 183,
+   "tieWithinMonths": 1
+  },
+  "longTerm": {
+   "years": 5,
+   "maxContinuousAbsenceMonths": 6,
+   "maxTotalAbsenceMonths": 10,
+   "maxTotalAbsenceWorkMonths": 18,
+   "applyWindowMonths": 2
+  },
+  "beckham": {
+   "priorNonResidentYears": 5,
+   "extraYears": 5,
+   "rateLow": 0.24,
+   "threshold": 600000,
+   "rateHigh": 0.47
+  }
+ },
+ "pt": {
+  "rmmg": {
+   "2026": 920,
+   "2027": null
+  },
+  "d8Multiple": 4,
+  "d8MonthsAveraged": 3,
+  "d7Multiple": 1,
+  "visaFee": 110,
+  "visaFeeFreeUnderAge": 6,
+  "ifici": {
+   "rate": 0.2,
+   "years": 10,
+   "priorNonResidentYears": 5
+  }
+ },
+ "it": {
+  "dnv": {
+   "base": 8500,
+   "multiple": 3,
+   "minExperienceMonths": 6,
+   "maxProcessingDays": 120
+  },
+  "erv": {
+   "minYearPerApplicant": 31000,
+   "minInsurance": 30000
+  }
+ },
+ "hr": {
+  "monthly": 3622.5,
+  "avgNetMultiple": 2.5,
+  "memberPctOfAvgNet": 0.1,
+  "maxMonths": 18,
+  "waitMonths": 6,
+  "lump": {
+   "12": 43470,
+   "18": 65205
+  },
+  "fees": {
+   "police": {
+    "stay": 46.45,
+    "cardAdmin": 9.29,
+    "card": 31.85,
+    "cardFast": 59.73
+   },
+   "mission": {
+    "stay": 55.74,
+    "visaD": 93.0,
+    "card": 41.14
+   }
+  }
+ },
+ "my": {
+  "deRantau": {
+   "techUsd": 36000,
+   "nonTechUsd": 60000,
+   "minAge": 18,
+   "maxMonths": 48,
+   "feeMain": 1080,
+   "feeDependant": 540,
+   "passPer3Months": 90,
+   "passPerYear": 360,
+   "sstIncluded": 0.08
+  }
+ },
+ "th": {
+  "dtv": {
+   "minBalance": 500000,
+   "proofMonths": 3,
+   "childMaxAge": 20
+  },
+  "oa": {
+   "minAge": 50,
+   "minIncomeMonth": 65000,
+   "minDeposit": 800000,
+   "minInsurance": 3000000,
+   "stayYears": 1
+  },
+  "privilege": [
+   {
+    "tier": "Bronze",
+    "fee": 650000,
+    "years": 5
+   },
+   {
+    "tier": "Gold",
+    "fee": 900000,
+    "years": 5
+   },
+   {
+    "tier": "Platinum",
+    "fee": 1500000,
+    "years": 10
+   },
+   {
+    "tier": "Diamond",
+    "fee": 2500000,
+    "years": 15
+   },
+   {
+    "tier": "Reserve",
+    "fee": 5000000,
+    "years": 20,
+    "invite": true
+   }
+  ]
+ },
+ "mx": {
+  "consulate": "Washington",
+  "fee": 56,
+  "temp": {
+   "minBalance": 1394000,
+   "balanceMonths": 12,
+   "minIncome": 83640,
+   "incomeMonths": 6
+  },
+  "perm": {
+   "minAge": 62,
+   "minBalance": 5576000,
+   "balanceMonths": 12,
+   "minIncome": 139400,
+   "incomeMonths": 6
+  }
+ },
+ "ae": {
+  "remote": {
+   "minSalaryUsd": 3500,
+   "years": 1
+  },
+  "retired": {
+   "minAge": 55,
+   "minWorkYears": 15,
+   "property": 1000000,
+   "savings": 1000000,
+   "incomeYear": 180000,
+   "incomeYearDubai": 240000,
+   "years": 5
+  }
+ }
+}

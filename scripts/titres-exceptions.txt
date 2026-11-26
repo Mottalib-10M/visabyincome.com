@@ -1,0 +1,22 @@
+# Le nom du pays fait partie du terme-clé tapé (« spain digital nomad visa », « portugal d7 visa », « italy elective
+# residence visa », « mexican temporary resident visa ») : c'est le nom du programme, pas un préfixe géographique.
+# Mesuré dans world-residence-visas-volumes-2026-11-25.csv (prep-site-27). Retirer le pays rendrait le titre ambigu
+# entre six pays qui ont tous un visa nomade.
+spain digital nomad visa
+spain non-lucrative visa
+spain permanent residence
+spain beckham law
+portugal digital nomad visa
+portugal d7 visa
+portugal residency
+portugal immigration
+italy digital nomad visa
+italy elective residence visa
+croatia digital nomad visa
+malaysia digital nomad visa
+thailand dtv visa
+thailand retirement visa
+thailand elite visa
+mexican temporary resident visa
+mexico permanent residency
+dubai residence visa
