@@ -13,7 +13,7 @@ export function money(n: number, c: Cur = 'EUR', d?: number): string {
   return `${n < 0 ? '−' : ''}${SYM[c][0]}${s}${SYM[c][1]}`;
 }
 /** Euro to another currency at the ECB reference rate of `P.fx.date` (AED is never converted: no rate read). */
-export const fromEur = (eur: number, c: Exclude<Cur, 'AED'>) => (c === 'EUR' ? eur : eur * (P.fx as Record<string, number | string>)[c] as number);
+export const fromEur = (eur: number, c: Exclude<Cur, 'AED'>) => (c === 'EUR' ? eur : eur * ((P.fx as Record<string, number | string>)[c] as number));
 export const toEur = (x: number, c: Exclude<Cur, 'AED'>) => (c === 'EUR' ? x : x / ((P.fx as Record<string, number | string>)[c] as number));
 
 const r2 = (x: number) => Math.round(x * 100) / 100;

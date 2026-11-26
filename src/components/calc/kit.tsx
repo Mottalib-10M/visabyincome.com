@@ -34,6 +34,9 @@ const EnExemple = createContext({ enExemple: false, lang: 'en' });
 /** Mention d'exemple de Shell : `touched` du calculateur, ce que l'exemple suppose, champs visibles (listes / chiffres). */
 export interface ExempleShell { touched: Record<string, boolean>; suppose?: string; champs?: Array<{ options?: unknown; choisir?: string }> }
 
+/** Ligne de rappel : carte du résultat sous le premier écran, chiffre clé connu, et jamais pendant l'exemple. */
+export const montrerRappel = (dessous: boolean, cle: Cle | null, enExemple: boolean) => dessous && !!cle && !enExemple;
+
 /** `rappel={false}` : pas de ligne de rappel quand le chiffre clé est déjà en tête de l'outil (le prix apparaissait deux fois). */
 export function Shell({ form, result, id, after, lang = 'en', exemple, rappel = true }: { form: ReactNode; result: ReactNode; id: string; after?: ReactNode; lang?: string; exemple?: ExempleShell; rappel?: boolean }) {
   const card = useRef<HTMLDivElement>(null);
@@ -46,7 +49,7 @@ export function Shell({ form, result, id, after, lang = 'en', exemple, rappel = 
   const enExemple = !!exemple && (!exemple.champs || champsExemple(exemple.champs).length > 0) && resultatExemple(exemple.touched);
   return (
     <div className="not-prose rounded-xl border border-navy-200 bg-white p-4 sm:p-6" data-chrome data-calc={id}>
-      {rappel && dessous && cle && !enExemple && (
+      {rappel && montrerRappel(dessous, cle, enExemple) && cle && (
         <button type="button" aria-hidden="true" tabIndex={-1} data-rappel-resultat onClick={() => card.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
           className="mb-4 flex w-full items-baseline justify-between gap-3 rounded-lg border border-accent-200 bg-accent-50 px-3 py-2 text-left lg:hidden">
           <span className="min-w-0 text-sm font-medium text-navy-700">{cle.label}</span>

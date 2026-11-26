@@ -14,6 +14,8 @@
  * - la page d'un État (`locked`, ou `defaults` d'un champ `choisir`) garde TOUJOURS son propre calcul (`depart`) ;
  * - `remember` sert aussi pour un montant (clé commune au site, ex. « monsite-revenu ») : le montant tapé par le
  *   lecteur l'emporte sur le montant d'exemple de la page, jamais sur la valeur que la page donne (`locked`).
+ * 2026-11-26 (défauts de la vague de portage, point 1) : les champs présents dans l'adresse (« /outil/?dette=30000 »,
+ *   lien `data-lien-outil` qu'admet check-simulateurs) sont relus après le premier rendu (`depuisAdresse`).
  */
 import { useEffect, useMemo, useState } from 'react';
 import type { MiniInput, MiniOut, MiniSpec } from './mini-types';
@@ -52,6 +54,14 @@ export const retourPropose = (retenu: Record<string, number>, rapide: Record<str
 /** Un champ parti vide (`choisir`) n'a pas de valeur d'exemple : le choisir ne rend pas le résultat « le sien ». */
 const exemplaire = (i?: MiniInput) => !!i && !i.choisir;
 
+/** Valeurs données par l'adresse (lien `data-lien-outil` d'une autre page, §9.3) : elles l'emportent sur la mémoire et
+ *  sur l'exemple, jamais sur un champ que la page donne (`locked`). Ce n'est pas une saisie du lecteur : la mention
+ *  d'exemple reste, rien n'est retenu. Une valeur invalide (option absente, 0, texte) est ignorée. */
+export function depuisAdresse(inputs: MiniInput[], search: string, locked: string[] = []): Record<string, number> {
+  const q = new URLSearchParams(search);
+  return Object.fromEntries(inputs.filter((i) => !locked.includes(i.id)).flatMap((i) => { const x = valeurRetenue(i, q.get(i.id)); return x === undefined ? [] : [[i.id, x]]; }));
+}
+
 /** Choix décisif (`choisir`, sans valeur d'avance) de 5 options au plus : des boutons, pas une liste (2026-11-26 :
  *  métier ou statut dans une liste réglée d'avance passaient inaperçus). */
 export const enBoutons = (i: MiniInput) => !!(i.choisir && i.options && i.options.length <= 5);
@@ -69,9 +79,10 @@ export function useMiniEtat(spec: MiniSpec, { defaults = {}, locked = [], saisiP
     const { retenu: r, rapide: rp } = lireMemoire(spec.inputs);
     setRetenu(r); setParRapide(rp);
     const repris = depart(spec.inputs, r, defaults, locked);
-    if (Object.keys(repris).length) {
-      setV((o) => ({ ...o, ...repris }));
-      setTouched((o) => ({ ...o, ...Object.fromEntries(spec.inputs.filter((i) => repris[i.id] !== undefined && exemplaire(i)).map((i) => [i.id, true])) }));
+    const adresse = depuisAdresse(spec.inputs, window.location.search, locked);
+    if (Object.keys(repris).length || Object.keys(adresse).length) {
+      setV((o) => ({ ...o, ...repris, ...adresse }));
+      setTouched((o) => ({ ...o, ...Object.fromEntries(spec.inputs.filter((i) => repris[i.id] !== undefined && adresse[i.id] === undefined && exemplaire(i)).map((i) => [i.id, true])) }));
     }
   }, [spec]); // eslint-disable-line react-hooks/exhaustive-deps
   const choisirValeur = (id: string, x: number, parRapide: boolean) => {

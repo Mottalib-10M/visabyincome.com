@@ -72,7 +72,7 @@ export default function MiniSimAutonome({ kind, lang = 'en', href, locale: local
   const champ = (i: MiniInput) => (enBoutons(i)
             ? <fieldset key={i.id} data-boutons className="min-w-0"><legend className="mb-1 block text-sm font-medium" style={{ color: C.text }}>{i.label}</legend>
                 <div className="flex flex-wrap gap-2">{i.options!.map((o) => { const oui = String(v[i.id]) === o.value; return (
-                  <button key={o.value} type="button" aria-pressed={oui} onClick={() => set(i.id)(Number(o.value))} className="rounded-lg border px-3 py-2 text-sm font-medium"
+                  <button key={o.value} type="button" data-choix={o.value} aria-pressed={oui} onClick={() => set(i.id)(Number(o.value))} className="rounded-lg border px-3 py-2 text-sm font-medium"
                     style={oui ? { background: C.link, borderColor: C.link, color: '#fff' } : { background: '#fff', borderColor: C.border, color: C.text }}>{o.label}</button>); })}</div></fieldset>
             : i.options
             ? <div key={i.id}><label htmlFor={fid(i.id)} className="mb-1 block text-sm font-medium" style={{ color: C.text }}>{i.label}</label>
@@ -107,15 +107,14 @@ export default function MiniSimAutonome({ kind, lang = 'en', href, locale: local
               <div className="mt-3 space-y-3">{avances.map(champ)}</div>
             </details>
           )}
-          {memoire && <p data-memoire className="text-xs" style={{ color: C.muted }}>{lib.memoire} <button type="button" className="underline" style={{ color: C.link }} onClick={oublier}>{lib.oublier}</button></p>}
         </form>
         <div aria-live="polite" className="rounded-lg p-4" style={{ background: C.surface }}>
           {attente || !out ? (
             <div data-attente className="rounded-lg border border-dashed bg-white px-4 py-5 text-center text-sm" style={{ borderColor: C.border, color: C.muted }}>
               <p className="font-semibold" style={{ color: C.text }}>{attente?.choisir}</p>
               <p className="mt-1">{lib.invite}</p>
-              {attente?.rapides?.length && !enBoutons(attente) ? <p className="mt-3 flex flex-wrap justify-center gap-2">{attente.rapides.map((r) => (
-                <button key={r} type="button" data-rapide className="rounded-full border bg-white px-3 py-1 text-xs font-medium" style={{ borderColor: C.border, color: C.link }} onClick={() => setRapide(attente.id)(Number(r))}>{attente.options?.find((o) => o.value === r)?.label ?? r}</button>))}</p> : null}
+              {attente?.rapides?.length && !enBoutons(attente) ? <p className="mt-3 flex flex-wrap justify-center gap-2">{attente.rapides.slice(0, 6).map((r) => (
+                <button key={r} type="button" data-rapide={r} className="rounded-full border bg-white px-3 py-1 text-xs font-medium" style={{ borderColor: C.border, color: C.link }} onClick={() => setRapide(attente.id)(Number(r))}>{attente.options?.find((o) => o.value === r)?.label ?? r}</button>))}</p> : null}
             </div>
           ) : (<>
           {!out.vide && enExemple && (() => { const m = mentionExemple(lang, visibles, suppose); return <p data-exemple className="mb-2 text-xs leading-snug" style={{ color: C.muted }}><strong className="font-semibold">{m.titre.replace(/[.。]$/, '')}</strong>. {m.aide}</p>; })()}
@@ -133,6 +132,8 @@ export default function MiniSimAutonome({ kind, lang = 'en', href, locale: local
           {out.details && <details data-details className="mt-3 pt-2 text-sm" style={{ borderTop: `1px solid ${C.border}` }}><summary className="cursor-pointer font-medium" style={{ color: C.link }}>{lib.details}</summary>
             {typeof out.details === 'string' ? <p className="mt-2" style={{ color: C.text }}>{out.details}</p> : <table className="mt-2 w-full text-sm"><tbody>{out.details.map(([l, x]) => <tr key={l} style={{ borderTop: `1px solid ${C.border}` }}><td className="py-1.5 pr-3" style={{ color: C.muted }}>{l}</td><td className="py-1.5 text-right" style={{ color: C.text }}>{x}</td></tr>)}</tbody></table>}</details>}
           {out.sources && <details data-sources className="mt-2 text-xs"><summary className="cursor-pointer font-medium" style={{ color: C.link }}>{lib.sources}</summary><p className="mt-1" style={{ color: C.muted }}>{out.sources}</p></details>}
+          {/* Mémoire posée avec le résultat qu'elle produit (défauts du 2026-11-26, point 11). */}
+          {memoire && <p data-memoire className="mt-3 text-xs" style={{ color: C.muted }}>{lib.memoire} <button type="button" className="underline" style={{ color: C.link }} onClick={oublier}>{lib.oublier}</button></p>}
           </>)}
         </div>
       </div>

@@ -35,7 +35,10 @@ SERVICE = re.compile(r'/(?:tietoa|laskentatapa|yhteystiedot|toimitusperiaatteet|
 INPUT = re.compile(r'<input\b(?![^>]*type="(?:hidden|search|checkbox|radio|submit|button)")[^>]*>|<select\b|<button\b[^>]*\baria-pressed='
                    r'|<a\b(?=[^>]*\bdata-lien-outil\b)[^>]*\bhref="[^"]*\?[^"]*=', re.I)
 
-CITATION = re.compile(r'§\s*\d|\b(?:Art\.|Artikel|Article|Artículo|Articolo|Artigo|Artykuł)\s*\d|\bU\.S\.C\.|\b[A-Z][a-z]{1,4}\.\s*(?:Stat|Code|Fam\.\s*Code)\.?\s|\bs\.\s*\d+\(\d|\b\d+\s*(?:BGB|EStG|SGB|AO)\b|제\s*\d+\s*조')
+# 2026-11-26 (défauts de la vague de portage, point 9) : « art. 26 » en minuscules, « §§ », « s. 117 » / « ss. 117 »
+# (loi britannique, sans parenthèse) n'étaient pas vus. Insensible à la casse pour les mots d'article seulement
+# (« 5 ao » est du portugais, pas l'Abgabenordnung).
+CITATION = re.compile(r'§+\s*\d|\b(?i:art\.|artikel|article|artículo|articolo|artigo|artykuł)\s*\d|\bU\.S\.C\.|\b[A-Z][a-z]{1,4}\.\s*(?:Stat|Code|Fam\.\s*Code)\.?\s|\bs{1,2}\.\s*\d+|\b\d+\s*(?:BGB|EStG|SGB|AO)\b|제\s*\d+\s*조')
 VIDES = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 
 

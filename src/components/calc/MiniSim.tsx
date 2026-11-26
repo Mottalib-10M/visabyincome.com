@@ -67,7 +67,7 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
   const champ = (i: MiniInput) => (enBoutons(i)
     ? <fieldset key={i.id} data-boutons className="min-w-0"><legend className="mb-1 block text-sm font-medium text-navy-700">{i.label}</legend>
         <div className="flex flex-wrap gap-2">{i.options!.map((o) => { const oui = String(v[i.id]) === o.value; return (
-          <button key={o.value} type="button" aria-pressed={oui} onClick={() => set(i.id)(Number(o.value))}
+          <button key={o.value} type="button" data-choix={o.value} aria-pressed={oui} onClick={() => set(i.id)(Number(o.value))}
             className={`rounded-lg border px-3 py-2 text-sm font-medium ${oui ? 'border-accent-600 bg-accent-600 text-white' : 'border-navy-300 bg-white text-navy-800 hover:border-accent-500'}`}>{o.label}</button>); })}</div></fieldset>
     : i.options
     ? <SelectField key={i.id} id={fid(i.id)} label={i.label} value={String(v[i.id])} onChange={(x) => set(i.id)(Number(x))} options={optionsDe(i)!} help={i.help} />
@@ -99,15 +99,14 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
               <div className="mt-3 space-y-3">{avances.map(champ)}</div>
             </details>
           )}
-          {memoire && <p data-memoire className="text-xs text-navy-600">{lib.memoire} <button type="button" className={bouton} onClick={oublier}>{lib.oublier}</button></p>}
         </form>
         <div aria-live="polite" className="rounded-lg bg-navy-50 p-4">
           {attente || !out ? (
             <div data-attente className="rounded-lg border border-dashed border-navy-300 bg-white px-4 py-5 text-center text-sm text-navy-600">
               <p className="font-semibold text-navy-900">{attente?.choisir}</p>
               <p className="mt-1">{lib.invite}</p>
-              {attente?.rapides?.length && !enBoutons(attente) ? <p className="mt-3 flex flex-wrap justify-center gap-2">{attente.rapides.map((r) => (
-                <button key={r} type="button" data-rapide className="rounded-full border border-navy-300 bg-white px-3 py-1 text-xs font-medium text-accent-700 hover:border-accent-500" onClick={() => setRapide(attente.id)(Number(r))}>{attente.options?.find((o) => o.value === r)?.label ?? r}</button>))}</p> : null}
+              {attente?.rapides?.length && !enBoutons(attente) ? <p className="mt-3 flex flex-wrap justify-center gap-2">{attente.rapides.slice(0, 6).map((r) => (
+                <button key={r} type="button" data-rapide={r} className="rounded-full border border-navy-300 bg-white px-3 py-1 text-xs font-medium text-accent-700 hover:border-accent-500" onClick={() => setRapide(attente.id)(Number(r))}>{attente.options?.find((o) => o.value === r)?.label ?? r}</button>))}</p> : null}
             </div>
           ) : (<>
             {!out.vide && <MentionExemple lang={lang} touched={touched} champs={visibles} suppose={exemple ?? exempleSuppose(spec.exemple, v)} />}
@@ -130,6 +129,8 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
                 <p className="mt-1 text-navy-600">{out.sources}</p>
               </details>
             )}
+            {/* Mémoire posée avec le résultat qu'elle produit (défauts du 2026-11-26, point 11). */}
+            {memoire && <p data-memoire className="mt-3 text-xs text-navy-600">{lib.memoire} <button type="button" className={bouton} onClick={oublier}>{lib.oublier}</button></p>}
           </>)}
         </div>
       </div>

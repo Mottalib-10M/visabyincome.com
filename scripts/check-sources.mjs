@@ -20,11 +20,13 @@
  *     pas encore en ligne pendant la construction : il ressortait « injoignable ».
  *
  * Usage : node check-sources.mjs <dossier-du-site>   → code 1 si une source est morte.
+ *         CHECK_SOURCES_CACHE_H=0 node check-sources.mjs …   → tout redemander (cache des vivantes : 24 h par défaut,
+ *         <site>/reports/logs/check-sources-cache.json).
  *         node check-sources.mjs <dossier-du-site> --liste   → liste les URL retenues, sans réseau.
  */
 import { readdir, readFile } from 'node:fs/promises';
-import { existsSync, readFileSync } from 'node:fs';
-import { join, resolve, basename } from 'node:path';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, resolve, basename, dirname } from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 const run = promisify(execFile);
@@ -153,8 +155,21 @@ const check = async (u, essai = 1) => {
 const parHote = new Map();
 for (const u of urls) { let h = ''; try { h = new URL(u).host; } catch {} if (!parHote.has(h)) parHote.set(h, []); parHote.get(h).push(u); }
 const hotes = [...parHote.values()];
-await Promise.all(Array.from({ length: 6 }, async () => { while (hotes.length) { for (const u of hotes.shift()) await check(u); } }));
-console.log(`check-sources: ${urls.size} source(s), ${dead.length} morte(s), ${down.length} injoignable(s), ${blocked.length} bloquée(s) aux robots`);
+// Cache des sources VIVANTES (2026-11-26 : 45-55 min par passage de check-puis-captures, surtout ici) : une URL qui a
+// répondu sans défaut il y a moins de CHECK_SOURCES_CACHE_H heures (24 par défaut, 0 = pas de cache) n'est pas
+// redemandée. Seules les réponses saines sont gardées : une morte, injoignable ou bloquée est toujours revérifiée.
+const CACHE = join(site, 'reports', 'logs', 'check-sources-cache.json');  // « -cache.json » : écarté par walk()
+const TTL = Number(process.env.CHECK_SOURCES_CACHE_H ?? 24) * 3600e3;
+let vivantes = {}; try { vivantes = JSON.parse(readFileSync(CACHE, 'utf8')); } catch {}
+let enCache = 0;
+const defauts = () => dead.length + down.length + blocked.length;
+await Promise.all(Array.from({ length: 6 }, async () => { while (hotes.length) { for (const u of hotes.shift()) {
+  if (Date.now() - (vivantes[u] || 0) < TTL) { enCache++; continue; }
+  // Défaut ajouté pendant ce test (par lui ou par un autre en parallèle) : rien n'est gardé, la source sera redemandée.
+  const n = defauts(); delete vivantes[u]; await check(u); if (defauts() === n) vivantes[u] = Date.now();
+} } }));
+try { mkdirSync(dirname(CACHE), { recursive: true }); writeFileSync(CACHE, JSON.stringify(vivantes)); } catch {}
+console.log(`check-sources: ${urls.size} source(s)${enCache ? ` (${enCache} vivante(s) il y a moins de ${TTL / 3600e3} h, non redemandée(s))` : ''}, ${dead.length} morte(s), ${down.length} injoignable(s), ${blocked.length} bloquée(s) aux robots`);
 dead.forEach((d) => console.log('  ✗ ' + d));
 down.forEach((d) => console.log('  ~ ' + d + '  (serveur en panne ? à revérifier)'));
 blocked.forEach((d) => console.log('  ? ' + d + '  (à vérifier à la main)'));

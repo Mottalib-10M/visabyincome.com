@@ -14,7 +14,7 @@ export default defineConfig({
          pages d'iframe, hors sitemap pour la meme raison. */
       return p !== '/' && !NOINDEX_PATHS.includes(p) && !p.startsWith('/embed/'); },
     serialize(item) {
-      item.lastmod = new Date(LAST_UPDATED);
+      item.lastmod = new Date(LAST_UPDATED).toISOString(); // tsc : lastmod est typé string
       const p = new URL(item.url).pathname;
       const pair = ROUTES.find((r) => LOCALES.some((l) => r.paths[l] === p));
       if (pair && LOCALES.length > 1) item.links = [...LOCALES.map((l) => ({ lang: l, url: `${SITE_URL}${pair.paths[l]}` })), { lang: 'x-default', url: `${SITE_URL}${pair.paths[DEFAULT_LOCALE]}` }];

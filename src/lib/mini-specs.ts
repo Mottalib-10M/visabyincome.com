@@ -300,9 +300,11 @@ const SPECS: Record<string, () => MiniSpec> = {
   }),
 };
 
+/** Sujets décrits (tests/trame-2026-11-26c.test.ts : chaque spec part de params.exemple). */
+export const KINDS = () => Object.keys(SPECS);
+
 export function getSpec(kind: string, _lang: string): MiniSpec {
   const f = SPECS[kind];
   if (!f) throw new Error(`mini-specs : aucun mini-simulateur « ${kind} » — à décrire dans src/lib/mini-specs.ts`);
   return f();
 }
-export const KINDS = Object.keys(SPECS);
