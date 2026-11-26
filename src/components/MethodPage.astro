@@ -18,6 +18,7 @@ const sources = Object.values(P.sources);
 const dnv2 = M.esDnv('2026', 2);
 const nlv1 = M.esNlv(1);
 const hr1 = M.hrNomad(12, 1);
+const d7two = M.ptD7(0, 1);
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]} hero={{ h1, intro: `Every threshold on this site comes from a government text or a consulate sheet we read ourselves, last on ${d(P.retrieved_at)}.` }}>
   <div class="prose prose-slate max-w-none">
@@ -30,6 +31,7 @@ const hr1 = M.hrNomad(12, 1);
     <ul>
       <li>Spain, digital nomad visa: 200% of the monthly minimum wage for the applicant, 75% for the first family member, 25% for each further one. A couple in 2026: {M.money(dnv2.main)} + {M.money(dnv2.first)} = {M.money(dnv2.monthly)} a month. We use the wage paid 14 times a year, as the decree sets it, and also show the 12-month spread some consulates use.</li>
       <li>Spain, non-lucrative visa: 400% of the IPREM index for the applicant, 100% per family member, times the months of the permit. A couple for the first year: {M.money(nlv1.monthly)} × 12 = {M.money(nlv1.total)}.</li>
+      <li>Portugal, D7 visa: 100% of the minimum wage for the first adult, 50% for each further adult, 30% for each child, shown for 12 months (Ordinance 1563/2007, read as published in 2007). A couple in 2026: {M.money(d7two.need)} a month. The comparison tools count every extra person as an adult.</li>
       <li>Croatia: 2.5 times the average net wage, plus 10% of that wage per family member. A couple: {M.money(hr1.monthly)} a month.</li>
       <li>Elsewhere the official sheet gives one figure per applicant; we never invent a family add-on the source does not state.</li>
     </ul>

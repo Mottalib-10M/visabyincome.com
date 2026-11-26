@@ -30,7 +30,7 @@ const SPECS: Record<string, () => MiniSpec> = {
   /* Home: which visas without investment does my income reach? */
   match: () => ({
     title: 'Which visas does your income reach?', cta: 'See every programme and its source',
-    inputs: [INCOME('Your monthly income, after tax'), PEOPLE(), AGE(), { id: 't', label: 'Where the money comes from', def: 3, options: opts([[1, 'Remote work'], [2, 'Pension or savings'], [3, 'Not sure: show both']]) }],
+    inputs: [INCOME('Your monthly income'), PEOPLE(), AGE(), { id: 't', label: 'Where the money comes from', def: 3, options: opts([[1, 'Remote work'], [2, 'Pension or savings'], [3, 'Not sure: show both']]) }],
     exemple: () => P.exemple.description.en,
     run: (v) => {
       const kind = v.t === 1 ? 'remote' : v.t === 2 ? 'passive' : 'all';
@@ -38,8 +38,8 @@ const SPECS: Record<string, () => MiniSpec> = {
       const ok = r.filter((x) => x.ok);
       return { verdict: true, head: ['Programmes your income reaches', `${ok.length} of ${r.length}`],
         rows: r.map((x) => [`${x.country}, ${x.name}`, x.ok ? `Yes, ${m(x.margin)} to spare` : !x.ageOk ? `No, from age ${x.minAge}` : `No, ${m(-x.margin)} short`] as [string, string]),
-        alert: 'Thresholds in euros: amounts set in other currencies are converted at the ECB reference rate shown in the sources.',
-        sources: `ECB euro reference rates of ${longDate(P.fx.date)}; each programme's official page, listed on its own page.` };
+        alert: 'Thresholds in euros: amounts set in other currencies are converted at the European Central Bank rate shown in the sources.',
+        sources: `European Central Bank euro reference rates of ${longDate(P.fx.date)}; each programme's official page, listed on its own page.` };
     },
   }),
   /* Spain, telework visa: income for the household, 2026 or 2027. */
@@ -64,16 +64,16 @@ const SPECS: Record<string, () => MiniSpec> = {
     run: (v) => {
       const n = M.esNlv(v.f, v.mo); const ok = v.s >= n.total;
       return { verdict: true, head: [verdict(ok, 'Your savings cover the period', 'Your savings fall short'), m(n.total)],
-        rows: [['Per month for you (400% IPREM)', m(n.main)], ['Per month per family member (100%)', m(n.perMember)], ['Per month in all', m(n.monthly)], gapRow(ok, m(Math.abs(v.s - n.total)))],
+        rows: [[`Per month for you (${Math.round(P.es.nlv.pctMain * 100)}% of Spain's IPREM index)`, m(n.main)], ['Per month per family member (100%)', m(n.perMember)], ['Per month in all', m(n.monthly)], gapRow(ok, m(Math.abs(v.s - n.total)))],
         alert: 'A regular income (a pension, rents) can replace savings: it must reach the same monthly amount. No work is allowed in Spain.',
-        sources: 'Royal Decree 1155/2024, article 62; IPREM of Law 31/2022, still applied because no budget law has been passed since.' };
+        sources: 'Royal Decree 1155/2024, article 62; IPREM of Law 31/2022 (budget for 2023), the latest figure we found.' };
     },
   }),
   /* Spain, renewals. */
   es_renew: () => ({
     title: 'Spain: your renewal calendar', cta: 'When can I get permanent residence?',
-    inputs: [{ id: 'k', label: 'Your permit', def: 1, options: opts([[1, 'Non-lucrative'], [2, 'Digital nomad (permit)']]) }, MONTH('Month your permit started'), YEAR('Year your permit started')],
-    exemple: () => 'Example for a non-lucrative permit that started in January 2026',
+    inputs: [{ id: 'k', label: 'Your permit', def: 0, choisir: 'Choose your permit', options: opts([[1, 'Non-lucrative'], [2, 'Digital nomad (permit)']]) }, MONTH('Month your permit started'), YEAR('Year your permit started')],
+    exemple: () => 'Example for a permit that started in January 2026',
     run: (v) => {
       const s = M.ymd(v.ya, v.ma, 1); const r = M.esRenewal(s, v.k === 2 ? 'dnv' : 'nlv');
       return { head: ['Apply for renewal from', longDate(r.openFrom)],
@@ -90,8 +90,8 @@ const SPECS: Record<string, () => MiniSpec> = {
     run: (v) => {
       const r = M.esLongTerm(M.ymd(v.ya, v.ma, 1), v.l, v.tt, v.w === 1);
       return { verdict: true, head: [verdict(r.ok, 'You can apply from', 'Your absences break the 5 years'), longDate(r.applyFrom)],
-        rows: [['Five years reached on', longDate(r.eligibleOn)], ['Longest absence, limit 6 months', yes(r.okLongest)], [`Total absences, limit ${r.cap} months`, yes(r.okTotal)]],
-        alert: 'Apply in the two months before your current permit ends.',
+        rows: [['Five years reached on', longDate(r.eligibleOn)], [`Longest absence, limit ${P.es.longTerm.maxContinuousAbsenceMonths} months`, yes(r.okLongest)], [`Total absences, limit ${r.cap} months`, yes(r.okTotal)]],
+        alert: `Apply in the ${P.es.longTerm.applyWindowMonths} months before your current permit ends.`,
         sources: 'Royal Decree 1155/2024, articles 176, 177 and 183.' };
     },
   }),
@@ -114,8 +114,8 @@ const SPECS: Record<string, () => MiniSpec> = {
     exemple: () => 'Example for a first move to Spain in 2026 on €48,000 a year',
     run: (v) => {
       const b = M.esBeckham(v.ya, Math.round(v.ry), v.sl);
-      return { verdict: true, head: [verdict(b.eligible, 'Income tax on that salary under the regime', 'Not eligible: resident in the last 5 years'), b.eligible ? m(b.tax) : '–'],
-        rows: b.eligible ? [['Years covered', `${b.firstYear} to ${b.lastYear}`], ['Rate up to €600,000', '24%'], ['Rate above', '47%'], ['Average rate', `${(b.rate * 100).toFixed(1)}%`]] : [['Condition', 'No Spanish tax residence in the 5 years before the move']],
+      return { verdict: true, head: [verdict(b.eligible, 'Income tax on that salary under the regime', `Not eligible: resident in the last ${P.es.beckham.priorNonResidentYears} years`), b.eligible ? m(b.tax) : '–'],
+        rows: b.eligible ? [['Years covered', `${b.firstYear} to ${b.lastYear}`], [`Rate up to ${m(P.es.beckham.threshold)}`, `${Math.round(P.es.beckham.rateLow * 100)}%`], ['Rate above', `${Math.round(P.es.beckham.rateHigh * 100)}%`], ['Average rate', `${(b.rate * 100).toFixed(1)}%`]] : [['Condition', `No Spanish tax residence in the ${P.es.beckham.priorNonResidentYears} years before the move`]],
         alert: 'The regime is opted into with the tax agency, under a procedure set by the Finance Ministry. We do not compare it with the ordinary scale, which depends on your region.',
         sources: 'Law 35/2006 on personal income tax, article 93.' };
     },
@@ -123,8 +123,8 @@ const SPECS: Record<string, () => MiniSpec> = {
   /* Spain, which door. */
   es_route: () => ({
     title: 'Moving to Spain: which visa fits you?', cta: 'Check the income for your household',
-    inputs: [{ id: 'src', label: 'What you will live on', def: 1, options: opts([[1, 'A salary from a firm abroad'], [2, 'Freelance clients abroad'], [3, 'A pension'], [4, 'Savings or rents']]) }, INCOME('Monthly amount'), PEOPLE()],
-    exemple: () => 'Example for a couple on a €4,000 salary from a firm abroad',
+    inputs: [{ id: 'src', label: 'What you will live on', def: 0, choisir: 'Choose what you will live on', options: opts([[1, 'A salary from a firm abroad'], [2, 'Freelance clients abroad'], [3, 'A pension'], [4, 'Savings or rents']]) }, INCOME('Monthly amount'), PEOPLE()],
+    exemple: () => 'Example for a couple on €4,000 a month',
     run: (v) => {
       const remote = v.src <= 2; const n = Math.max(1, Math.round(v.p));
       const need = remote ? M.esDnv('2026', n).monthly : M.esNlv(n - 1).monthly; const ok = v.r >= need;
@@ -141,19 +141,20 @@ const SPECS: Record<string, () => MiniSpec> = {
     exemple: () => 'Example for €4,000 earned in each of the last three months',
     run: (v) => {
       const r = M.ptD8([v.m1, v.m2, v.m3]);
-      return { verdict: true, head: [verdict(r.ok, 'Your average reaches the threshold', 'Your average is below the threshold'), m(r.avg)], rows: [['Threshold: 4 × €920', m(r.need)], gapRow(r.ok, m(Math.abs(r.avg - r.need))), ['National visa fee', m(P.pt.visaFee)]],
+      return { verdict: true, head: [verdict(r.ok, 'Your average reaches the threshold', 'Your average is below the threshold'), m(r.avg)], rows: [[`Threshold: ${P.pt.d8Multiple} × ${m(P.pt.rmmg['2026'])}`, m(r.need)], gapRow(r.ok, m(Math.abs(r.avg - r.need))), ['National visa fee', m(P.pt.visaFee)]],
         sources: 'Ministry of Foreign Affairs visa portal (residence visa for remote work); Decree-Law 139/2025 (minimum wage 2026).' };
     },
   }),
   pt_d7: () => ({
     title: 'Portugal D7: does your passive income qualify?', cta: 'Remote work instead? Portugal digital nomad visa',
-    inputs: [INCOME('Pension or passive income per month')],
-    exemple: () => 'Example for a pension of €4,000 a month',
+    inputs: [INCOME('Pension or passive income per month'), { id: 'ad', label: 'Other adults coming with you (spouse, partner)', def: EX.f, unit: 'adults', max: 10 }, { id: 'ch', label: 'Children under 18 coming with you', def: EX.k, unit: 'children', max: 12 }],
+    exemple: () => 'Example for a couple, no children, on a pension of €4,000 a month',
     run: (v) => {
-      const r = M.ptD7(v.r);
-      return { verdict: true, head: [verdict(r.ok, 'Above the minimum for the applicant', 'Below the minimum for the applicant'), m(r.need) + ' a month'], rows: [['Over 12 months', m(r.year)], gapRow(r.ok, m(Math.abs(v.r - r.need))), ['Family members', 'An extra amount each, set by Ordinance 1563/2007: not shown, because not read']],
-        alert: 'We compare with one full minimum wage, the unit Ordinance 1563/2007 measures means in. The ordinance itself could not be read on the official gazette on 26 November 2026: confirm the figure with your consulate.',
-        sources: 'Visa portal of the Ministry of Foreign Affairs (retirement and passive income); Decree-Law 139/2025.' };
+      const r = M.ptD7(v.r, v.ad, v.ch); const D = P.pt.d7; const pc = (x: number) => `${Math.round(x * 100)}%`;
+      return { verdict: true, head: [verdict(r.ok, 'Your income reaches the minimum', 'Your income is below the minimum'), m(r.need) + ' a month'],
+        rows: [[`You (${pc(D.pctFirstAdult)} of the minimum wage)`, m(r.main)], [`Each other adult (${pc(D.pctOtherAdult)})`, m(r.perAdult)], [`Each child under ${D.childUnderAge} (${pc(D.pctChild)})`, m(r.perChild)], gapRow(r.ok, m(Math.abs(v.r - r.need))), [`To show for ${D.months} months`, m(r.year)]],
+        alert: 'A minimum, not a promise: a consulate can ask for more. We count the full minimum wage; the rule speaks of the wage after social security contributions, which is a little lower.',
+        sources: 'Ordinance 1563/2007, articles 2(2) and 5(6), as published in the Diário da República on 11 December 2007; visa portal of the Ministry of Foreign Affairs; Decree-Law 139/2025 (minimum wage 2026).' };
     },
   }),
   pt_ifici: () => ({
@@ -162,15 +163,15 @@ const SPECS: Record<string, () => MiniSpec> = {
     exemple: () => 'Example for a first move in 2026 with €48,000 of eligible income',
     run: (v) => {
       const r = M.ptIfici(v.ya, Math.round(v.ry), v.act === 1, v.sl);
-      return { verdict: true, head: [verdict(r.eligible, 'Tax at the special 20% rate', 'Not eligible'), r.eligible ? m(r.tax) : '–'], rows: r.eligible ? [['Years covered', `${r.firstYear} to ${r.lastYear}`], ['Register late?', 'The rate then runs only from the year you register']] : [['Why', v.act !== 1 ? 'Only listed activities qualify' : 'Resident in Portugal in the last 5 years']],
+      return { verdict: true, head: [verdict(r.eligible, `Tax at the special ${Math.round(P.pt.ifici.rate * 100)}% rate`, 'Not eligible'), r.eligible ? m(r.tax) : '–'], rows: r.eligible ? [['Years covered', `${r.firstYear} to ${r.lastYear}`], ['Register late?', 'The rate then runs only from the year you register']] : [['Why', v.act !== 1 ? 'Only listed activities qualify' : 'Resident in Portugal in the last 5 years']],
         alert: 'The old NHR regime is closed to newcomers; this is the regime that replaced it.',
         sources: 'Tax Benefits Statute, article 58-A.' };
     },
   }),
   pt_route: () => ({
     title: 'Portugal: D7 or digital nomad visa?', cta: 'Check the 3-month average',
-    inputs: [{ id: 'src', label: 'What you will live on', def: 1, options: opts([[1, 'Remote work'], [2, 'Pension, rents or dividends']]) }, INCOME('Monthly amount')],
-    exemple: () => 'Example for €4,000 a month from remote work',
+    inputs: [{ id: 'src', label: 'What you will live on', def: 0, choisir: 'Choose what you will live on', options: opts([[1, 'Remote work'], [2, 'Pension, rents or dividends']]) }, INCOME('Monthly amount')],
+    exemple: () => 'Example for €4,000 a month',
     run: (v) => {
       const remote = v.src === 1; const need = remote ? M.ptD8([v.r]).need : M.ptD7(v.r).need; const ok = v.r >= need;
       return { verdict: true, head: [remote ? 'Your route: remote work visa' : 'Your route: D7', ok ? 'Income enough' : 'Income too low'], rows: [['Monthly minimum', m(need)], gapRow(ok, m(Math.abs(v.r - need)))],
@@ -184,7 +185,7 @@ const SPECS: Record<string, () => MiniSpec> = {
     exemple: () => 'Example for residence from 2026, never away',
     run: (v) => {
       const last = v.ya + P.pt.ifici.years - 1; const away = Math.min(P.pt.ifici.years, Math.max(0, Math.round(v.aw)));
-      return { head: ['Years taxed at 20%', `${P.pt.ifici.years - away} of ${P.pt.ifici.years}`], rows: [['Period runs', `${v.ya} to ${last}, consecutive`], ['Years lost while away', String(away)], ['After your return', `the regime resumes for the years left until ${last}`]],
+      return { head: [`Years taxed at ${Math.round(P.pt.ifici.rate * 100)}%`, `${P.pt.ifici.years - away} of ${P.pt.ifici.years}`], rows: [['Period runs', `${v.ya} to ${last}, consecutive`], ['Years lost while away', String(away)], ['After your return', `the regime resumes for the years left until ${last}`]],
         alert: 'The ten years are consecutive: a year spent resident elsewhere is not added at the end.',
         sources: 'Tax Benefits Statute, article 58-A, paragraphs 2 to 5.' };
     },
@@ -195,7 +196,7 @@ const SPECS: Record<string, () => MiniSpec> = {
     inputs: [{ id: 'y', label: 'Your yearly income from remote work', def: EX.r * 12, unit: '€/year', max: 100_000_000 }],
     exemple: () => 'Example for €48,000 a year',
     run: (v) => { const need = M.itDnvNeed(); const ok = v.y >= need;
-      return { verdict: true, head: [verdict(ok, 'Above the threshold', 'Below the threshold'), m(need) + ' a year'], rows: [['Base: health-cost exemption level', m(P.it.dnv.base)], ['Multiplied by', '3'], gapRow(ok, m(Math.abs(v.y - need))), ['Experience needed', `${P.it.dnv.minExperienceMonths} months`]],
+      return { verdict: true, head: [verdict(ok, 'Above the threshold', 'Below the threshold'), m(need) + ' a year'], rows: [['Base: health-cost exemption level', m(P.it.dnv.base)], ['Multiplied by', String(P.it.dnv.multiple)], gapRow(ok, m(Math.abs(v.y - need))), ['Experience needed', `${P.it.dnv.minExperienceMonths} months`]],
         sources: 'Consulate General of Italy in London, digital nomad visa page.' }; },
   }),
   it_erv: () => ({
@@ -204,24 +205,24 @@ const SPECS: Record<string, () => MiniSpec> = {
     exemple: () => 'Example for €48,000 a year of pensions, nothing else',
     run: (v) => { const need = M.itErvNeed(); const counts = v.pe + v.rn; const ok = counts >= need;
       return { verdict: true, head: [verdict(ok, 'Your passive income reaches the minimum', 'Your passive income is too low'), m(counts)], rows: [['Minimum per applicant', m(need)], ['Work income, not counted', m(v.wk)], gapRow(ok, m(Math.abs(counts - need)))],
-        alert: 'Consulates add an amount for a spouse and each child; the sheet we read gives only the figure per applicant.',
+        alert: 'This is the figure per applicant on the sheet we read. A consulate may ask for more for a spouse and children: ask yours.',
         sources: 'Consulate of Italy in Adelaide, elective residence checklist of 14 August 2026.' }; },
   }),
   /* Croatia. */
   hr_dn: () => ({
     title: 'Croatia digital nomad: what to show and what to pay', cta: 'Compare with other remote-work visas',
-    inputs: [{ id: 'mo', label: 'Months you want to stay', def: 12, unit: 'months', max: 18 }, MEMBERS('Family members coming with you'), { id: 'w', label: 'Where you apply', def: 1, options: opts([[1, 'Police station in Croatia'], [2, 'Embassy or consulate']]) }],
-    exemple: () => 'Example for a couple staying 12 months, applying in Croatia',
+    inputs: [{ id: 'mo', label: 'Months you want to stay', def: 12, unit: 'months', max: 18 }, MEMBERS('Family members coming with you'), { id: 'w', label: 'Where you apply', def: 0, choisir: 'Choose where you apply', options: opts([[1, 'Police station in Croatia'], [2, 'Embassy or consulate']]) }],
+    exemple: () => 'Example for a couple staying 12 months',
     run: (v) => { const r = M.hrNomad(v.mo, v.f); const f = M.hrFees(1 + Math.round(v.f), v.w === 2 ? 'mission' : 'police');
-      return { head: [`Money for ${r.months} months, or that much income each month`, m(r.lump)], rows: [['Monthly income instead', m(r.monthly)], ['Extra per family member, per month', m(r.perMember)], ['State fees for everyone', m(f.total)]],
+      return { head: [`Savings to show for ${r.months} months`, m(r.lump)], rows: [['Or a monthly income of', m(r.monthly)], ['Extra per family member, per month', m(r.perMember)], ['State fees for everyone', m(f.total)]],
         alert: `After the stay, a new digital nomad application waits ${P.hr.waitMonths} months.`,
         sources: 'Croatian Ministry of the Interior, temporary stay of digital nomads.' }; },
   }),
   /* Malaysia. */
   my_dr: () => ({
     title: 'Malaysia DE Rantau: eligibility and cost', cta: 'Compare with other remote-work visas',
-    inputs: [{ id: 'te', label: 'Is your work in tech?', def: 1, options: YESNO }, { id: 'u', label: 'Yearly income', def: Math.round(M.fromEur(EX.r * 12, 'USD')), unit: 'US$/year', max: 100_000_000 }, MEMBERS('Dependants coming with you'), { id: 'mo', label: 'Length of the pass', def: 12, options: opts([[3, '3 months'], [6, '6 months'], [12, '12 months']]) }],
-    exemple: () => 'Example for a tech worker earning the equivalent of €48,000 a year, with a spouse, for 12 months',
+    inputs: [{ id: 'te', label: 'Is your work in tech?', def: 0, choisir: 'Choose tech or not', options: opts([[1, 'Yes, tech'], [2, 'No, another field']]) }, { id: 'u', label: 'Yearly income', def: Math.round(M.fromEur(EX.r * 12, 'USD')), unit: 'US$/year', max: 100_000_000 }, MEMBERS('Dependants coming with you'), { id: 'mo', label: 'Length of the pass', def: 12, options: opts([[3, '3 months'], [6, '6 months'], [12, '12 months']]) }],
+    exemple: () => 'Example for someone earning the equivalent of €48,000 a year, with a spouse, for 12 months',
     run: (v) => { const r = M.myDeRantau(v.te === 1, v.u, v.f, v.mo);
       return { verdict: true, head: [verdict(r.ok, 'Eligible. Total fees', 'Income too low'), r.ok ? m(r.total, 'MYR') : m(r.need, 'USD') + ' needed'], rows: [['Processing fees', m(r.processing, 'MYR')], [`Immigration pass, ${r.months} months, everyone`, m(r.pass, 'MYR')], gapRow(r.ok, m(Math.abs(v.u - r.need), 'USD'))],
         sources: 'MDEC, DE Rantau Pass FAQ version 11.0 of 1 November 2026.' }; },
@@ -255,7 +256,7 @@ const SPECS: Record<string, () => MiniSpec> = {
   /* Mexico. */
   mx_tr: () => ({
     title: 'Mexico temporary residence: income or savings', cta: 'Retired? Permanent residence directly',
-    inputs: [{ id: 'i', label: 'Monthly income or pension, after tax', def: mxn(EX.r), unit: 'MX$', max: 1e10 }, { id: 'b', label: 'Average bank balance, last 12 months', def: mxn(EX.s), unit: 'MX$', max: 1e11 }],
+    inputs: [{ id: 'i', label: 'Monthly income or pension, after tax', def: mxn(EX.r), unit: 'MX$', max: 1e10 }, { id: 'b', label: 'Bank or investment balance kept over the last 12 months', def: mxn(EX.s), unit: 'MX$', max: 1e11 }],
     exemple: () => 'Example for €4,000 a month and €250,000 saved, in pesos',
     run: (v) => { const r = M.mxTemp(v.i, v.b);
       return { verdict: true, head: [verdict(r.ok, 'You meet the Washington consulate threshold', 'Below both thresholds'), r.ok ? 'Yes' : 'No'], rows: [[`Income ${m(P.mx.temp.minIncome, 'MXN')} a month for 6 months`, r.income ? 'Met' : `${m(r.gapIncome, 'MXN')} short`], [`Or balance ${m(P.mx.temp.minBalance, 'MXN')} over 12 months`, r.balance ? 'Met' : `${m(r.gapBalance, 'MXN')} short`], ['Visa fee', m(P.mx.fee, 'USD')]],
@@ -273,10 +274,10 @@ const SPECS: Record<string, () => MiniSpec> = {
   /* UAE. */
   ae_res: () => ({
     title: 'Dubai: residence without a local employer', cta: 'Compare with other countries',
-    inputs: [AGE(), { id: 'wy', label: 'Years you have worked', def: 30, unit: 'years', max: 70 }, { id: 'sl', label: 'Salary from an employer abroad', def: Math.round(M.fromEur(EX.r, 'USD')), unit: 'US$/month', max: 1e9 }, { id: 'ia', label: 'Yearly income for the retirement route', def: 0, unit: 'AED/year', max: 1e10 }, { id: 'pa', label: 'Property you own in the UAE', def: 0, unit: 'AED', max: 1e11, avance: true }, { id: 'sa', label: 'Savings', def: 0, unit: 'AED', max: 1e11, avance: true }],
+    inputs: [AGE(), { id: 'wy', label: 'Years you have worked', def: 30, unit: 'years', max: 70 }, { id: 'sl', label: 'Salary from an employer abroad', def: Math.round(M.fromEur(EX.r, 'USD')), unit: 'US$/month', max: 1e9 }, { id: 'ia', label: 'Yearly income, in UAE dirhams (retirement visa only)', def: 0, unit: 'dirhams/year', max: 1e10 }, { id: 'pa', label: 'Property you own, in dirhams', def: 0, unit: 'dirhams', max: 1e11, avance: true }, { id: 'sa', label: 'Savings, in dirhams', def: 0, unit: 'dirhams', max: 1e11, avance: true }],
     exemple: () => 'Example for a 56-year-old on a remote salary worth €4,000 a month',
     run: (v) => { const r = M.aeRoutes({ age: v.a, workYears: v.wy, salaryUsdMonth: v.sl, incomeAedYear: v.ia, propertyAed: v.pa, savingsAed: v.sa, dubai: true, remoteEmployer: v.sl > 0 });
-      return { verdict: true, head: ['Route open to you', r.retired ? 'Retirement visa (5 years)' : r.remote ? 'Remote work visa (1 year)' : 'None yet'], rows: [['Remote work: US$3,500 a month', yes(r.remote)], ['Retirement: 55 and 15 years of work', yes(r.retireBase)], ['Retirement money: AED 240,000 a year in Dubai, or property and savings of AED 1 million each', yes(r.retireMoney)]],
+      return { verdict: true, head: ['Route open to you', r.retired ? `Retirement visa (${P.ae.retired.years} years)` : r.remote ? `Remote work visa (${P.ae.remote.years} year)` : 'None yet'], rows: [[`Remote work: ${m(P.ae.remote.minSalaryUsd, 'USD')} a month`, yes(r.remote)], [`Retirement: aged ${P.ae.retired.minAge} and ${P.ae.retired.minWorkYears} years of work`, yes(r.retireBase)], [`Retirement money: ${m(r.incomeNeed, 'AED')} a year in Dubai, or property and savings of ${m(P.ae.retired.property, 'AED')} each`, yes(r.retireMoney)]],
         sources: 'UAE government portal: residence visa for working outside the UAE (7 August 2026) and for the retired (28 July 2026).' }; },
   }),
   /* Hubs. */
@@ -286,16 +287,16 @@ const SPECS: Record<string, () => MiniSpec> = {
     exemple: () => 'Example for a couple on €4,000 a month',
     run: (v) => { const r = M.match(v.r, Math.max(1, Math.round(v.p)), 'remote', 99);
       return { verdict: true, head: ['Remote-work visas reached', `${r.filter((x) => x.ok).length} of ${r.length}`], rows: r.map((x) => [`${x.country}: ${m(x.need)} a month`, x.ok ? 'Reached' : `${m(-x.margin)} short`] as [string, string]),
-        alert: 'Family add-ons are counted where the official page gives them (Spain, Croatia); elsewhere the figure is for one person.',
-        sources: `Each programme's official page; ECB reference rates of ${longDate(P.fx.date)}.` }; },
+        alert: 'Family add-ons are counted where the official text gives them (Spain, Croatia); elsewhere the figure is for one person.',
+        sources: `Each programme's official page; European Central Bank reference rates of ${longDate(P.fx.date)}.` }; },
   }),
   retire: () => ({
     title: 'Retirement visas your pension opens', cta: 'Every route, remote work and pension',
-    inputs: [INCOME('Your pension per month, after tax'), AGE(), PEOPLE()],
+    inputs: [INCOME('Your pension per month'), AGE(), PEOPLE()],
     exemple: () => 'Example for a couple, 56, on a €4,000 pension',
     run: (v) => { const r = M.match(v.r, Math.max(1, Math.round(v.p)), 'passive', v.a);
       return { verdict: true, head: ['Retirement and passive-income visas reached', `${r.filter((x) => x.ok).length} of ${r.length}`], rows: r.map((x) => [`${x.country}, ${x.name}`, x.ok ? 'Reached' : !x.ageOk ? `From age ${x.minAge}` : `${m(-x.margin)} short`] as [string, string]),
-        sources: `Each programme's official page; ECB reference rates of ${longDate(P.fx.date)}.` }; },
+        sources: `Each programme's official page; European Central Bank reference rates of ${longDate(P.fx.date)}.` }; },
   }),
 };
 

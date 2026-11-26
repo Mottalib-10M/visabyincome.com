@@ -39,6 +39,9 @@ describe('Portugal, Italy, Croatia, Malaysia', () => {
   it('remote work visa: average of 3 months against 4 × €920', () => {
     expect(M.ptD8([3700, 3700, 3600])).toMatchObject({ need: 3680, ok: false });
     expect(M.ptD7(920).ok).toBe(true);
+    // Ordinance 1563/2007 art. 2(2), by hand: 920 + 50% (460) = 1,380 for a couple; + 30% (276) per child; × 12 months.
+    expect(M.ptD7(1379, 1)).toMatchObject({ need: 1380, ok: false, gap: 1, year: 16560 });
+    expect(M.ptD7(2000, 1, 2)).toMatchObject({ need: 1932, perAdult: 460, perChild: 276, ok: true });
     expect(M.ptIfici(2026, 0, true, 100000)).toMatchObject({ eligible: true, lastYear: 2035, tax: 20000 });
   });
   it('Italy thresholds', () => {

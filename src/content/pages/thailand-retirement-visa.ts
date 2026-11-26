@@ -13,7 +13,7 @@ export default defineGuide({
     resume: (h) => {
       const { th, M } = K(h);
       const O = th.oa;
-      return `Thailand's retirement visa, the Non-Immigrant O-A long-stay visa, has three conditions on the page of the Royal Thai Embassy in Doha. You must be ${O.minAge} or older. You must show either a monthly income of at least ${h.m(O.minIncomeMonth, 'THB')} or a bank deposit of at least ${h.m(O.minDeposit, 'THB')}. And you need health insurance covering at least ${h.m(O.minInsurance, 'THB')}. In euros at the ECB rate of ${h.date(h.P.fx.date)}, the income test is about ${h.m(M.toEur(O.minIncomeMonth, 'THB'))} a month and the deposit about ${h.m(M.toEur(O.minDeposit, 'THB'))}. The visa allows a stay of ${O.stayYears} year. It is asked for at a Thai embassy or consulate abroad, each of which publishes its own fee and document list; the Doha page is the one we read. The calculator checks the three conditions together and tells you which one is missing.`;
+      return `Thailand's retirement visa, the Non-Immigrant O-A long-stay visa, has three conditions on the page of the Royal Thai Embassy in Doha. You must be ${O.minAge} or older. You must show either a monthly income of at least ${h.m(O.minIncomeMonth, 'THB')} or a bank deposit of at least ${h.m(O.minDeposit, 'THB')}. And you need health insurance covering at least ${h.m(O.minInsurance, 'THB')}. In euros at the European Central Bank rate of ${h.date(h.P.fx.date)}, the income test is about ${h.m(M.toEur(O.minIncomeMonth, 'THB'))} a month and the deposit about ${h.m(M.toEur(O.minDeposit, 'THB'))}. The visa allows a stay of ${O.stayYears} year. It is asked for at a Thai embassy or consulate abroad, each of which publishes its own fee and document list; the Doha page is the one we read. The calculator checks the three conditions together and tells you which one is missing.`;
     },
     faqs: (h) => {
       const { th } = K(h);
@@ -27,10 +27,10 @@ export default defineGuide({
       const { th, M } = K(h);
       const O = th.oa;
       return `<h2>Thailand Retirement Visa: the three conditions</h2>
-${h.table(['Condition', 'In baht', 'In euros'], [['Age', `${O.minAge} or more`, '–'], ['Monthly income', h.m(O.minIncomeMonth, 'THB'), h.m(M.toEur(O.minIncomeMonth, 'THB'))], ['Or bank deposit', h.m(O.minDeposit, 'THB'), h.m(M.toEur(O.minDeposit, 'THB'))], ['Health insurance', h.m(O.minInsurance, 'THB'), h.m(M.toEur(O.minInsurance, 'THB'))]], 'Royal Thai Embassy in Doha; ECB rate', ['l', 'r', 'r'])}
-<p>Source: the ${h.src('thOa', 'O-A page of the Royal Thai Embassy in Doha')}, updated 12 April 2024. Euro amounts at the ${h.src('ecb', 'ECB reference rate')}.</p>
+${h.table(['Condition', 'In baht', 'In euros'], [['Age', `${O.minAge} or more`, '–'], ['Monthly income', h.m(O.minIncomeMonth, 'THB'), h.m(M.toEur(O.minIncomeMonth, 'THB'))], ['Or bank deposit', h.m(O.minDeposit, 'THB'), h.m(M.toEur(O.minDeposit, 'THB'))], ['Health insurance', h.m(O.minInsurance, 'THB'), h.m(M.toEur(O.minInsurance, 'THB'))]], 'Royal Thai Embassy in Doha; European Central Bank rate', ['l', 'r', 'r'])}
+<p>Source: the ${h.src('thOa', 'O-A page of the Royal Thai Embassy in Doha')}, updated ${h.date(h.P.sources.thOa.published)} and still online on ${h.date(h.P.retrieved_at)}. We found no later official text: check with your embassy that nothing has changed. Euro amounts at the ${h.src('ecb', 'European Central Bank reference rate')}.</p>
 <h2>Where you apply</h2>
-<p>At the Thai embassy or consulate for where you live. Fees are set locally: Doha charges 750 riyals, other posts charge their own amount.</p>
+<p>At the Thai embassy or consulate for where you live. Fees are set locally: Doha charges ${h.num(th.oa.feeDohaQar)} riyals, other posts charge their own amount.</p>
 <h2>Other routes</h2>
 <p>A ${h.a('thailand-elite-visa', 'Thailand Privilege membership')} gives a long stay for a fee, at any age. Compare retirement visas in other countries with the ${h.a('best-places-to-retire-to-in-the-world', 'retirement visa checker')}.</p>`;
     },

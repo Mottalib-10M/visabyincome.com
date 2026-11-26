@@ -93,9 +93,14 @@ export function ptD8(incomes: number[]) {
   const avg = incomes.reduce((a, b) => a + b, 0) / Math.max(1, incomes.length);
   return { need, avg: r2(avg), ok: avg >= need, gap: r2(Math.max(0, need - avg)) };
 }
-export function ptD7(monthly: number) {
-  const need = (rmmg('2026') as number) * P.pt.d7Multiple;
-  return { need, ok: monthly >= need, gap: Math.max(0, need - monthly), year: need * 12 };
+/** Portugal D7: means per month under Ordinance 1563/2007 art. 2(2): first adult 100% of the minimum wage, each further
+ *  adult 50%, each child under 18 or dependent adult child 30%; shown for 12 months (art. 5(6)). We use the full wage:
+ *  the ordinance says "net of social security contributions", which is lower, so the full wage never understates. */
+export function ptD7(monthly: number, otherAdults = 0, children = 0) {
+  const w = rmmg('2026') as number; const D = P.pt.d7;
+  const a = Math.max(0, Math.round(otherAdults)); const c = Math.max(0, Math.round(children));
+  const need = r2(w * (D.pctFirstAdult + a * D.pctOtherAdult + c * D.pctChild));
+  return { need, main: w * D.pctFirstAdult, perAdult: r2(w * D.pctOtherAdult), perChild: r2(w * D.pctChild), ok: monthly >= need, gap: r2(Math.max(0, need - monthly)), year: r2(need * D.months) };
 }
 export function ptIfici(arrivalYear: number, yearsResidentInLast5: number, eligibleActivity: boolean, netIncome: number) {
   const I = P.pt.ifici;
@@ -177,13 +182,13 @@ export interface Programme { id: string; country: string; name: string; kind: Ki
 const eur = (x: number, c: Exclude<Cur, 'AED'>) => r2(toEur(x, c));
 export const PROGRAMMES: Programme[] = [
   { id: 'es-dnv', country: 'Spain', name: 'Digital nomad (telework) visa', kind: 'remote', page: 'spain-digital-nomad-visa', monthlyEur: (n) => esDnv('2026', n).monthly, note: '200% of the 2026 minimum wage, more per family member' },
-  { id: 'pt-d8', country: 'Portugal', name: 'Remote work visa', kind: 'remote', page: 'portugal-digital-nomad-visa', monthlyEur: () => (rmmg('2026') as number) * P.pt.d8Multiple, note: '4 × the 2026 minimum wage, family add-on not published on the page read' },
+  { id: 'pt-d8', country: 'Portugal', name: 'Remote work visa', kind: 'remote', page: 'portugal-digital-nomad-visa', monthlyEur: () => (rmmg('2026') as number) * P.pt.d8Multiple, note: '4 × the 2026 minimum wage for the applicant; the total for a family is not stated' },
   { id: 'it-dnv', country: 'Italy', name: 'Digital nomad visa', kind: 'remote', page: 'italy-digital-nomad-visa', monthlyEur: () => r2(itDnvNeed() / 12), note: '3 × €8,500 a year, consulate in London' },
   { id: 'hr-dn', country: 'Croatia', name: 'Digital nomad stay', kind: 'remote', page: 'croatia-digital-nomad-visa', monthlyEur: (n) => hrNomad(12, n - 1).monthly, note: '2.5 × the average net wage, +10% of it per family member' },
   { id: 'my-dr', country: 'Malaysia', name: 'DE Rantau Nomad Pass (tech)', kind: 'remote', page: 'malaysia-digital-nomad-visa', monthlyEur: () => eur(P.my.deRantau.techUsd / 12, 'USD'), note: 'US$36,000 a year in tech, US$60,000 outside tech' },
   { id: 'ae-rw', country: 'UAE', name: 'Remote work residence', kind: 'remote', page: 'dubai-residence-visa', monthlyEur: () => eur(P.ae.remote.minSalaryUsd, 'USD'), note: 'US$3,500 a month from an employer abroad' },
   { id: 'es-nlv', country: 'Spain', name: 'Non-lucrative visa', kind: 'passive', page: 'spain-non-lucrative-visa', monthlyEur: (n) => esNlv(n - 1).monthly, note: '400% IPREM, +100% per family member; no work allowed' },
-  { id: 'pt-d7', country: 'Portugal', name: 'D7 passive income visa', kind: 'passive', page: 'portugal-d7-visa', monthlyEur: () => (rmmg('2026') as number) * P.pt.d7Multiple, note: 'one 2026 minimum wage, the unit of Ordinance 1563/2007 (percentages to confirm with the consulate)' },
+  { id: 'pt-d7', country: 'Portugal', name: 'D7 passive income visa', kind: 'passive', page: 'portugal-d7-visa', monthlyEur: (n) => ptD7(0, n - 1).need, note: 'one 2026 minimum wage, +50% per further adult (30% for a child under 18; extra people counted as adults here)' },
   { id: 'it-erv', country: 'Italy', name: 'Elective residence visa', kind: 'passive', page: 'italy-elective-residence-visa', monthlyEur: () => r2(itErvNeed() / 12), note: '€31,000 a year per applicant, no work income' },
   { id: 'mx-pr', country: 'Mexico', name: 'Permanent residence as a retiree', kind: 'passive', page: 'mexico-permanent-residency', minAge: P.mx.perm.minAge, monthlyEur: () => eur(P.mx.perm.minIncome, 'MXN'), note: 'pension of MX$139,400 a month, 62 or officially retired' },
   { id: 'th-oa', country: 'Thailand', name: 'O-A retirement visa', kind: 'passive', page: 'thailand-retirement-visa', minAge: P.th.oa.minAge, monthlyEur: () => eur(P.th.oa.minIncomeMonth, 'THB'), note: '65,000 baht a month or 800,000 baht in the bank, aged 50+' },

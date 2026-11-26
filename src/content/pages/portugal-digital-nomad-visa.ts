@@ -3,7 +3,7 @@ import { K } from '../k';
 export default defineGuide({
   id: 'portugal-digital-nomad-visa', group: 'remote', order: 2, mini: 'pt_d8', miniHref: 'portugal-d7-visa',
   related: ['portugal-residency', 'portugal-d7-visa', 'nhr-portugal', 'remote-work-visa'],
-  sources: ['ptMneResidency', 'ptRmmg', 'ptMneFees'],
+  sources: ['ptMneResidency', 'ptPortaria1563', 'ptRmmg', 'ptMneFees'],
   en: {
     slug: 'portugal-digital-nomad-visa', nav: 'Portugal digital nomad visa', card: 'Whether your last three months of income reach four times the 2026 minimum wage.',
     title: 'Portugal Digital Nomad Visa 2026: Your 3-Month Average',
@@ -33,7 +33,7 @@ ${h.table(['Months 1 / 2 / 3', 'Average', `Reaches ${h.m(need)}?`], rows, `Thres
 <h2>The documents</h2>
 <p>For employees: the work contract, or a declaration from the employer confirming the working relationship. For freelancers: a company contract, service contracts, or documents proving services to one or more clients. In both cases: proof of the average income, and a document on your tax residence.</p>
 <h2>Family members</h2>
-<p>Family members who come with you apply for a residence visa as accompanying family and show the family link and the means to support them. The visa portal does not state an extra amount per person for this visa.</p>
+<p>Family members who come with you apply for a residence visa as accompanying family and show the family link and the means to support them. For those means the visa portal sends to ${h.src('ptPortaria1563', 'Ordinance 1563/2007')}: ${Math.round(pt.d7.pctOtherAdult * 100)}% of the minimum wage for a further adult, ${Math.round(pt.d7.pctChild * 100)}% for a child. It does not say how that adds to the four minimum wages of the main applicant: ask the consulate for the total it expects.</p>
 <h2>Nomad visa or D7</h2>
 <p>If your money comes from a pension, rents or investments rather than from work, the ${h.a('portugal-d7-visa', 'D7 visa')} is the one to ask for. ${h.a('portugal-residency', 'Compare both on your income')}.</p>`;
     },

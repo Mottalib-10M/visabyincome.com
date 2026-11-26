@@ -34,7 +34,7 @@ ${h.table(['Net eligible income', `Tax at ${Math.round(pt.ifici.rate * 100)}%`],
 <h2>Registration</h2>
 <p>Each activity has its own registering body: the science foundation for researchers, AICEP or IAPMEI for companies, the tax authority for highly qualified professions, Startup Portugal for start-ups. The deadline is set by ordinance; registering after it shortens the period rather than moving it.</p>
 <h2>Compare with Spain</h2>
-<p>Spain's ${h.a('spain-beckham-law', 'inbound-worker regime')} taxes salaries at 24% for six tax years and covers employees with the telework visa.</p>`;
+<p>Spain's ${h.a('spain-beckham-law', 'inbound-worker regime')} taxes salaries at ${Math.round(h.P.es.beckham.rateLow * 100)}% for the year of arrival and the ${h.P.es.beckham.extraYears} years after, and covers employees with the telework visa.</p>`;
     },
   },
 });

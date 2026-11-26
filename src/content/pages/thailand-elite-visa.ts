@@ -27,8 +27,8 @@ export default defineGuide({
       const { th, M } = K(h);
       const rows = th.privilege.map((t: any) => [t.tier, h.m(t.fee, 'THB'), `${t.years} years`, h.m(Math.round(t.fee / t.years), 'THB'), t.invite ? 'By invitation' : h.m(M.toEur(t.fee, 'THB'))]);
       return `<h2>Thailand Elite Visa: the tiers</h2>
-${h.table(['Tier', 'Fee', 'Length', 'Per year', 'In euros'], rows, `Thailand Privilege membership packages; ECB rate of ${h.date(h.P.fx.date)}`, ['l', 'r', 'r', 'r', 'r'])}
-<p>Source: ${h.src('thPrivilege', 'Thailand Privilege Card Co.')}. Euro amounts at the ${h.src('ecb', 'ECB reference rate')}.</p>
+${h.table(['Tier', 'Fee', 'Length', 'Per year', 'In euros'], rows, `Thailand Privilege membership packages; European Central Bank rate of ${h.date(h.P.fx.date)}`, ['l', 'r', 'r', 'r', 'r'])}
+<p>Source: ${h.src('thPrivilege', 'Thailand Privilege Card Co.')}. Euro amounts at the ${h.src('ecb', 'European Central Bank reference rate')}.</p>
 <h2>Who it suits</h2>
 <p>People under 50 who cannot use the retirement visa and do not work remotely, or people who prefer one payment to yearly paperwork. Over 50 with the income, the ${h.a('thailand-retirement-visa', 'O-A retirement visa')} costs far less.</p>
 <h2>What we did not read</h2>

@@ -22,7 +22,7 @@
   "esIprem": {
    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-22128",
    "label": {
-    "en": "BOE: Law 31/2022, 90th additional provision (IPREM), still in force while no new budget is passed"
+    "en": "BOE: Law 31/2022 (budget for 2023), 90th additional provision: IPREM amounts, the latest we found"
    },
    "published": "2022-12-24"
   },
@@ -77,10 +77,23 @@
     "en": "Portuguese Ministry of Foreign Affairs: residence visas, required documents"
    }
   },
+  "ptPortaria1563": {
+   "url": "https://files.diariodarepublica.pt/1s/2007/12/23800/0886608868.pdf",
+   "label": {
+    "en": "Diário da República: Ordinance (Portaria) 1563/2007, means of subsistence of foreign citizens, articles 2 and 5, text as published"
+   },
+   "published": "2007-12-11"
+  },
   "ptMneFees": {
    "url": "https://vistos.mne.gov.pt/en/national-visas/general-information/fees",
    "label": {
     "en": "Portuguese Ministry of Foreign Affairs: national visa fees"
+   }
+  },
+  "ptMneTypes": {
+   "url": "https://vistos.mne.gov.pt/en/national-visas/general-information/type-of-visa",
+   "label": {
+    "en": "Portuguese Ministry of Foreign Affairs: types of national visa (residence visa: two entries, four months)"
    }
   },
   "ptEbf58a": {
@@ -101,6 +114,12 @@
     "en": "Consulate of Italy in Adelaide: elective residence visa checklist"
    },
    "published": "2026-08-14"
+  },
+  "itLondonErv": {
+   "url": "https://conslondra.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/elective-residence/",
+   "label": {
+    "en": "Consulate General of Italy in London: Elective residence visa"
+   }
   },
   "hrMup": {
    "url": "https://mup.gov.hr/aliens-281621/stay-and-work/temporary-stay-of-digital-nomads/286833",
@@ -214,7 +233,7 @@
    "month": 600,
    "year12": 7200,
    "year14": 8400,
-   "note": "Law 31/2022 amounts, extended: no budget law for 2024, 2025 or 2026"
+   "note": "Law 31/2022 amounts (2023); no later budget law found on 26.11.2026, not confirmed on a 2026 official page"
   },
   "dnv": {
    "pctMain": 2.0,
@@ -267,14 +286,22 @@
   },
   "d8Multiple": 4,
   "d8MonthsAveraged": 3,
-  "d7Multiple": 1,
+  "d7": {
+   "pctFirstAdult": 1.0,
+   "pctOtherAdult": 0.5,
+   "pctChild": 0.3,
+   "childUnderAge": 18,
+   "months": 12,
+   "note": "Portaria 1563/2007 art. 2(2) and 5(6), text published on 11.12.2007; the visa portal read on 26.11.2026 still refers to art. 2(2)"
+  },
   "visaFee": 110,
   "visaFeeFreeUnderAge": 6,
   "ifici": {
    "rate": 0.2,
    "years": 10,
    "priorNonResidentYears": 5
-  }
+  },
+  "visaValidMonths": 4
  },
  "it": {
   "dnv": {
@@ -322,21 +349,26 @@
    "feeDependant": 540,
    "passPer3Months": 90,
    "passPerYear": 360,
-   "sstIncluded": 0.08
+   "sstIncluded": 0.08,
+   "childUnderAge": 18
   }
  },
  "th": {
   "dtv": {
    "minBalance": 500000,
    "proofMonths": 3,
-   "childMaxAge": 20
+   "childMaxAge": 20,
+   "myrEquivalent": 65000,
+   "stayProofMonths": 6,
+   "incomeProofMonths": 6
   },
   "oa": {
    "minAge": 50,
    "minIncomeMonth": 65000,
    "minDeposit": 800000,
    "minInsurance": 3000000,
-   "stayYears": 1
+   "stayYears": 1,
+   "feeDohaQar": 750
   },
   "privilege": [
    {
@@ -374,7 +406,9 @@
    "minBalance": 1394000,
    "balanceMonths": 12,
    "minIncome": 83640,
-   "incomeMonths": 6
+   "incomeMonths": 6,
+   "stayMinDays": 180,
+   "stayMaxYears": 4
   },
   "perm": {
    "minAge": 62,
@@ -382,6 +416,13 @@
    "balanceMonths": 12,
    "minIncome": 139400,
    "incomeMonths": 6
+  },
+  "dayBase": {
+   "incomeTemp": 300,
+   "incomePerm": 500,
+   "balanceTemp": 5000,
+   "balancePerm": 20000,
+   "note": "arithmetic only: the four Washington amounts divided by these whole numbers give the same daily figure; the sheet names no base"
   }
  },
  "ae": {

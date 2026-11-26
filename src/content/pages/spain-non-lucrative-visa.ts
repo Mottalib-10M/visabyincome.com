@@ -13,7 +13,7 @@ export default defineGuide({
     resume: (h) => {
       const { es, M } = K(h);
       const one = M.esNlv(0), two = M.esNlv(1);
-      return `Spain's non-lucrative visa grants residence to someone who can support themselves and their family without working in Spain. The regulation of 2024 sets the means at 400% of the IPREM, Spain's public income index, for the applicant, and 100% more for each family member in their care. The IPREM still stands at ${h.m(es.iprem.month)} a month, because no budget law has replaced the 2023 one, so one person needs ${h.m(one.monthly)} a month, ${h.m(one.total)} for the first year, and a couple ${h.m(two.monthly)} a month, ${h.m(two.total)} a year. The money can be savings in a bank or a regular income such as a pension or rents. The first permit lasts ${es.nlv.initialYears} year; renewals last ${es.nlv.renewYears} years, and at renewal the means are counted again for the new period. No work at all is allowed, in Spain or remotely for anyone abroad, which is what separates this visa from the digital nomad visa.`;
+      return `Spain's non-lucrative visa grants residence to someone who can support themselves and their family without working in Spain. The regulation of 2024 sets the means at 400% of the IPREM, Spain's public income index, for the applicant, and 100% more for each family member in their care. The budget law for 2023 set the IPREM at ${h.m(es.iprem.month)} a month, and we found no later law changing it, so one person needs ${h.m(one.monthly)} a month, ${h.m(one.total)} for the first year, and a couple ${h.m(two.monthly)} a month, ${h.m(two.total)} a year. The money can be savings in a bank or a regular income such as a pension or rents. The first permit lasts ${es.nlv.initialYears} year; renewals last ${es.nlv.renewYears} years, and at renewal the means are counted again for the new period. No work at all is allowed, in Spain or remotely for anyone abroad, which is what separates this visa from the digital nomad visa.`;
     },
     faqs: (h) => {
       const { es, M } = K(h);
@@ -28,11 +28,11 @@ export default defineGuide({
       const rows = [0, 1, 2, 3].map((n) => [`You + ${n} family member${n === 1 ? '' : 's'}`, h.m(M.esNlv(n).monthly), h.m(M.esNlv(n).total), h.m(M.esNlv(n, 24).total)]);
       return `<h2>Spain Non-Lucrative Visa: the amounts by household</h2>
 ${h.table(['Household', 'Per month', 'First year (12 months)', 'Renewal (24 months)'], rows, 'IPREM of €600 a month; 400% for you, 100% for each family member', ['l', 'r', 'r', 'r'])}
-<p>The percentages are in the ${h.src('esRd1155', 'Royal Decree 1155/2024')}. The IPREM comes from the ${h.src('esIprem', 'budget law for 2023')}, extended since then.</p>
+<p>The percentages are in the ${h.src('esRd1155', 'Royal Decree 1155/2024')}. The IPREM comes from the ${h.src('esIprem', 'budget law for 2023')}; we found no later law changing it on ${h.date(h.P.retrieved_at)}, but check the figure with your consulate.</p>
 <h2>Savings or income</h2>
 <p>The rule asks for means for the whole period of the permit. A balance in a bank account, a pension, rents, dividends: any of them can count as long as you can document it. A pension that reaches the monthly amount on its own spares you from tying up savings. A mix is usual: a pension of part of the amount, savings covering the rest.</p>
 <h2>What the consulate checks besides money</h2>
-<p>Health insurance, no criminal record that threatens public order, and the fee paid. The regulation also asks that school-age children in your care go to school in Spain. The ${h.src('esLondonNlv', 'Spanish consulate in London')} publishes its own list, which is a good example of the paperwork; other consulates differ in detail.</p>
+<p>Health insurance, no criminal record that threatens public order, and the fee paid. At renewal, the regulation also asks that school-age children in your care go to school in Spain. The ${h.src('esLondonNlv', 'Spanish consulate in London')} publishes its own list, which is a good example of the paperwork; other consulates differ in detail.</p>
 <h2>After you arrive</h2>
 <p>Within ${es.nlv.tieWithinMonths} month of entering Spain you ask for your residence card (TIE). You can renew from ${es.nlv.renewWindowMonths} months before the permit ends, and up to ${es.nlv.graceMonths} months after, with a fine. After ${es.longTerm.years} years of legal residence you can ask for long-term residence. ${h.a('residency-in-spain', 'Work out your renewal dates')}.</p>`;
     },

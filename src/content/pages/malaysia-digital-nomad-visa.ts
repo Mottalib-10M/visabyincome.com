@@ -27,9 +27,9 @@ export default defineGuide({
       const rows = [[0, 12], [1, 12], [3, 12], [0, 6]].map(([d, mo]) => { const r = M.myDeRantau(true, my.techUsd, d, mo); return [`You + ${d}, ${mo} months`, h.m(r.processing, 'MYR'), h.m(r.pass, 'MYR'), h.m(r.total, 'MYR')]; });
       return `<h2>Malaysia Digital Nomad Visa: fees for a family</h2>
 ${h.table(['Applicants', 'Processing fees', 'Immigration pass', 'Total'], rows, 'MDEC, DE Rantau FAQ version 11.0', ['l', 'r', 'r', 'r'])}
-<p>Source: the ${h.src('myDeRantau', 'DE Rantau Pass FAQ, version 11.0')}. The income bars are in US dollars; in euros at the ${h.src('ecb', 'ECB rate')} of ${h.date(h.P.fx.date)}, US$${h.num(my.techUsd)} is ${h.m(M.toEur(my.techUsd, 'USD'))} a year.</p>
+<p>Source: the ${h.src('myDeRantau', 'DE Rantau Pass FAQ, version 11.0')}. The income bars are in US dollars; in euros at the ${h.src('ecb', 'European Central Bank rate')} of ${h.date(h.P.fx.date)}, US$${h.num(my.techUsd)} is ${h.m(M.toEur(my.techUsd, 'USD'))} a year.</p>
 <h2>Who can come with you</h2>
-<p>A husband, wife or common-law partner; children, adopted children and stepchildren; a child with special needs at any age; and the main holder's parents. At renewal, children over 18 can no longer be renewed as dependants.</p>
+<p>A husband, wife or common-law partner; children, adopted children and stepchildren under ${my.childUnderAge}; a child with special needs at any age; and the main holder's parents. At renewal, children over 18 can no longer be renewed as dependants.</p>
 <h2>Approval is per person</h2>
 <p>The approval of the main applicant does not guarantee the approval of the dependants: each file is assessed on its own, and processing fees are not refundable.</p>
 <h2>Compare</h2>

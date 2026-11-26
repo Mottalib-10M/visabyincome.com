@@ -13,7 +13,7 @@ export default defineGuide({
     resume: (h) => {
       const { mx, M } = K(h);
       const R = mx.perm;
-      return `Mexico grants permanent residence directly to retirees who meet a higher solvency test. The 2026 sheet of the consular section of the Embassy of Mexico in Washington covers officially retired people and anyone aged ${R.minAge} or more; below ${R.minAge}, you show proof of official retirement. Solvency is shown either by investment or bank statements with a minimum balance of ${h.m(R.minBalance, 'MXN')} over the last ${R.balanceMonths} months, or by a pension certificate showing at least ${h.m(R.minIncome, 'MXN')} a month over the last ${R.incomeMonths} months, with the bank statements that show it being paid in. At the ECB rate of ${h.date(h.P.fx.date)}, the pension test is about ${h.m(M.toEur(R.minIncome, 'MXN'))} a month and the balance about ${h.m(M.toEur(R.minBalance, 'MXN'))}. The fee is US$${mx.fee}. If your pension falls short, temporary residence asks for less, and other consulates use other figures.`;
+      return `Mexico grants permanent residence directly to retirees who meet a higher solvency test. The 2026 sheet of the consular section of the Embassy of Mexico in Washington covers officially retired people and anyone aged ${R.minAge} or more; below ${R.minAge}, you show proof of official retirement. Solvency is shown either by investment or bank statements with an average monthly balance of at least ${h.m(R.minBalance, 'MXN')} over the last ${R.balanceMonths} months, or by a pension certificate showing at least ${h.m(R.minIncome, 'MXN')} a month over the last ${R.incomeMonths} months, with the bank statements that show it being paid in. At the European Central Bank rate of ${h.date(h.P.fx.date)}, the pension test is about ${h.m(M.toEur(R.minIncome, 'MXN'))} a month and the balance about ${h.m(M.toEur(R.minBalance, 'MXN'))}. The fee is US$${mx.fee}. If your pension falls short, temporary residence asks for less, and other consulates use other figures.`;
     },
     faqs: (h) => {
       const { mx } = K(h);
@@ -27,10 +27,10 @@ export default defineGuide({
       const { mx, M } = K(h);
       const R = mx.perm, T = mx.temp;
       return `<h2>Mexico Permanent Residency: permanent against temporary</h2>
-${h.table(['', 'Permanent (retiree)', 'Temporary'], [['Who', `Official retiree or ${R.minAge}+`, 'Anyone'], ['Monthly income', h.m(R.minIncome, 'MXN'), h.m(T.minIncome, 'MXN')], ['In euros', h.m(M.toEur(R.minIncome, 'MXN')), h.m(M.toEur(T.minIncome, 'MXN'))], ['Or bank balance', h.m(R.minBalance, 'MXN'), h.m(T.minBalance, 'MXN')], ['Fee', `US$${mx.fee}`, `US$${mx.fee}`]], 'Embassy of Mexico in Washington, 2026; ECB rate', ['l', 'r', 'r'])}
-<p>Source: the ${h.src('mxPerm', 'permanent resident (retiree) sheet of the consulate in Washington')}, 2026. Euro amounts at the ${h.src('ecb', 'ECB reference rate')}.</p>
+${h.table(['', 'Permanent (retiree)', 'Temporary'], [['Who', `Official retiree or ${R.minAge}+`, 'Anyone'], ['Monthly income', h.m(R.minIncome, 'MXN'), h.m(T.minIncome, 'MXN')], ['In euros', h.m(M.toEur(R.minIncome, 'MXN')), h.m(M.toEur(T.minIncome, 'MXN'))], ['Or bank balance', h.m(R.minBalance, 'MXN'), h.m(T.minBalance, 'MXN')], ['Fee', `US$${mx.fee}`, `US$${mx.fee}`]], 'Embassy of Mexico in Washington, 2026; European Central Bank rate', ['l', 'r', 'r'])}
+<p>Source: the ${h.src('mxPerm', 'permanent resident (retiree) sheet of the consulate in Washington')}, 2026. Euro amounts at the ${h.src('ecb', 'European Central Bank reference rate')}.</p>
 <h2>One daily base behind the four figures</h2>
-<p>The four Washington amounts are round multiples of the same daily figure, MX$278.80: 300 and 500 days for income, 5,000 and 20,000 days for balances. The consulate does not say which base it uses; another consulate may use a different one, which is why amounts differ from one post to the next.</p>
+<p>The four Washington amounts are round multiples of the same daily figure, ${h.m(T.minIncome / mx.dayBase.incomeTemp, 'MXN', 2)}: ${h.num(mx.dayBase.incomeTemp)} and ${h.num(mx.dayBase.incomePerm)} days for income, ${h.num(mx.dayBase.balanceTemp)} and ${h.num(mx.dayBase.balancePerm)} days for balances. The consulate does not say which base it uses; another consulate may use a different one, which is why amounts differ from one post to the next.</p>
 <h2>Not there yet?</h2>
 <p>The ${h.a('mexican-temporary-resident-visa', 'temporary resident visa')} asks for less.</p>`;
     },
