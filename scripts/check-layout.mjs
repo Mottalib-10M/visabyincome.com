@@ -7,7 +7,7 @@
  *   2. Tous les champs de saisie du formulaire à la même hauteur (±2 px).
  *   3. Le contenu occupe la largeur du conteneur de la page, aligné sur l'en-tête :
  *      pas de colonne étroite collée à gauche avec un vide à droite.
- *   4. Aucun débordement horizontal à 390 px.
+ *   4. Aucun débordement horizontal à 390 px, ni une fois les replis ouverts (details, « lire tout », 2026-11-27).
  *   5. Rythme vertical : ≥ 32 px entre le calculateur et ce qui suit ; blanc au-dessus de
  *      chaque H2 du contenu entre 24 et 80 px (ni collé, ni trou) ; entre deux blocs d'un même
  *      texte (paragraphe, tableau, liste) jamais plus de 48 px.
@@ -45,6 +45,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { join, extname, resolve } from 'node:path';
 import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
+import { aller } from './onglet-neuf.mjs';
 
 const require = createRequire(import.meta.url);
 let chromium;
@@ -368,6 +369,19 @@ async function hydration(browser, url) {
   return out;
 }
 
+// 4 bis — débordement replis ouverts (défaut 42, 2026-11-27) : une URL de source ou une longue liste dans un <details>
+// fermé ne déborde qu'une fois ouvert ; seules les captures « -replis » le montraient (site 14). Exécuté dans la page.
+function debordeReplis() {
+  const replis = [...document.querySelectorAll('main details:not([open]), main input.clamp-toggle:not(:checked)')];
+  if (!replis.length) return '';
+  for (const e of replis) { if (e.tagName === 'DETAILS') { e.removeAttribute('name'); e.open = true; } else { e.checked = true; e.dispatchEvent(new Event('change', { bubbles: true })); } }
+  const over = document.documentElement.scrollWidth - innerWidth;
+  if (over <= 1) return '';
+  const dehors = (x) => { const r = x.getBoundingClientRect(); return r.width > 0 && r.right > innerWidth + 1; };
+  const c = [...document.querySelectorAll('main *')].find((x) => dehors(x) && !x.closest('.overflow-x-auto') && ![...x.children].some(dehors));
+  return `débordement horizontal de ${over} px une fois les replis ouverts${c ? ` (« ${(c.textContent || c.tagName).replace(/\s+/g, ' ').trim().slice(0, 50)} »)` : ''} — couper les URL et listes longues (overflow-wrap: anywhere)`;
+}
+
 // 6 — saisie hors limite : exécuté sur la première page qui porte un calculateur.
 async function overMax(page) {
   const out = [];
@@ -424,8 +438,8 @@ const faults = [];
 // `--menu-seul` : ce contrôle seul (après un changement de menu, avant `check:navigateur` complet).
 {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-  const page = await ctx.newPage();
-  await page.goto(pages[0], { waitUntil: 'domcontentloaded' }).catch(() => {});
+  let page = await ctx.newPage();
+  [page] = await aller(page, pages[0], { waitUntil: 'domcontentloaded' });
   for (const w of [1024, 1100, 1280, 1440]) {
     await page.setViewportSize({ width: w, height: 900 });
     await page.waitForTimeout(150);
@@ -477,13 +491,13 @@ const faults = [];
 const LARGEURS = [[1440, 900, 'desktop'], [390, 844, 'mobile'], [360, 780, 'mobile 360'], [320, 720, 'mobile 320']];
 for (const [vw, vh, label] of LARGEURS) {
   const ctx = await browser.newContext({ viewport: { width: vw, height: vh } });
-  const page = await ctx.newPage();
+  let page = await ctx.newPage();
   let overChecked = false;
   for (const u of pages) {
     // Pas de `networkidle` : une balise de mesure chargée par un setTimeout
     // suffit à ce que le réseau ne retombe jamais au repos, et chaque page
     // consommait alors ses 30 secondes de délai (netsalaire.com, 2026-09-24).
-    await page.goto(u, { waitUntil: 'domcontentloaded' }).catch(() => {});
+    [page] = await aller(page, u, { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(250);
     const issues = await page.evaluate(inspect, EDITORIAL);
     if (label === 'desktop' && !overChecked && await page.locator('main form input[inputmode="decimal"]:visible').count()) {
@@ -492,6 +506,7 @@ for (const [vw, vh, label] of LARGEURS) {
     if (label === 'mobile') {
       const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       if (over > 1) issues.push(`débordement horizontal de ${over} px`);
+      else { const r = await page.evaluate(debordeReplis); if (r) issues.push(r); }
     }
     const path = u.replace(base, '') || '/';
     for (const i of issues) if (label === 'desktop' || !/contenu décentré|rangée|blanc avant le titre|unité «|^liste #/.test(i)) faults.push(`[${label}] ${path} — ${i}`);

@@ -22,7 +22,7 @@ const d7two = M.ptD7(0, 1);
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]} hero={{ h1, intro: `Every threshold on this site comes from a government text or a consulate sheet we read ourselves, last on ${d(P.retrieved_at)}.` }}>
   <div class="prose prose-slate max-w-none">
-    <p>Visa by Income answers one question per page: does this income, for this household, reach the official threshold of this visa? Every amount sits in one data file, <code>src/data/params-2026.json</code>. No page types a threshold by hand: each one is drawn from that file when the site is built, and the calculators use the same file.</p>
+    <p>Visa by Income answers one question per page: does this income, for this household, reach the official threshold of this visa? Every amount sits in one data file of the site. No page types a threshold by hand: each one is drawn from that file when the site is built, and the calculators use the same file.</p>
     <h2>1. What counts as a source</h2>
     <p>Only a government text or page: an official gazette (Spain's BOE, Portugal's Diário da República), a ministry, a consulate or embassy, an immigration authority, or a state agency such as Malaysia's MDEC or the company that runs Thailand Privilege for the Tourism Authority of Thailand. Law firms, agents and blogs are never a source, even when they are right. When two official sources disagree, we show both and say which one the calculator uses.</p>
     <h2>2. What we leave out</h2>

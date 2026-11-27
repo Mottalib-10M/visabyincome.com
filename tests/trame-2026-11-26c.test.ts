@@ -5,7 +5,8 @@
  * 10. le repli du texte de fond ne se lit pas comme un doublon de « lire la suite » ;
  * 11. libellé de la mémoire rassurant, posé avec le résultat ;
  * 12. ligne de rappel : comportement testé dans trame-2026-11-26.test.ts (plus la chaîne du code) ;
- * 14. au plus 6 boutons rapides ; chaque spec part de params.exemple.
+ * 14. au plus 6 boutons rapides ; chaque spec part de params.exemple (2026-11-27 : valeurs non numériques, clé
+ *     « <kind>.<champ> », champ `choisir` à 0, voir horsExemple).
  */
 import { readFileSync } from 'node:fs';
 import { createElement } from 'react';
@@ -83,12 +84,20 @@ describe('11. mémoire : rien d’inquiétant, posée avec le résultat', () => 
   });
 });
 
-/** Champs dont la valeur de départ n'est pas celle du personnage d'exemple du site (params.exemple.valeurs). */
-function horsExemple(kinds: string[], spec: (k: string, l: string) => MiniSpec, langues: string[], valeurs: Record<string, number>) {
+/** Champs dont la valeur de départ n'est pas celle du personnage d'exemple du site (params.exemple.valeurs).
+ *  2026-11-27 (points 36, 49 ; arbeitnehmerrechner, schuldnerrechner, calcoloquinto, eigenanteilrechner) :
+ *  - clé « <kind>.<champ> » prioritaire sur « <champ> » : même identifiant, valeur propre à un outil ;
+ *  - valeur non numérique (date ISO, Land en lettres) : hors comparaison (le champ la tient sous une autre forme) ;
+ *  - champ `choisir` parti à 0 : vide par construction, jamais comparé. */
+function horsExemple(kinds: string[], spec: (k: string, l: string) => MiniSpec, langues: string[], valeurs: Record<string, unknown>) {
   const fautes: string[] = [];
   for (const k of kinds) for (const l of langues) {
     let s: MiniSpec; try { s = spec(k, l); } catch { continue; }  // langue sans ce sujet
-    for (const i of s.inputs) if (valeurs[i.id] !== undefined && i.def !== valeurs[i.id]) fautes.push(`${k}.${i.id} (${l}) : def ${i.def} ≠ params.exemple.valeurs.${i.id} = ${valeurs[i.id]}`);
+    for (const i of s.inputs) {
+      const cle = `${k}.${i.id}` in valeurs ? `${k}.${i.id}` : i.id, x = valeurs[cle];
+      if (typeof x !== 'number' || (i.choisir && i.def === 0)) continue;
+      if (i.def !== x) fautes.push(`${k}.${i.id} (${l}) : def ${i.def} ≠ params.exemple.valeurs.${cle} = ${x}`);
+    }
   }
   return fautes;
 }
@@ -98,9 +107,17 @@ describe('14. chaque spec part de params.exemple', () => {
     expect(horsExemple(['k'], s, ['en'], { dette: 12000 })).toEqual([]);
     expect(horsExemple(['k'], s, ['en'], { dette: 30000 })).toHaveLength(1);
   });
+  it('cas témoins (2026-11-27) : date ISO et texte ignorés, clé <kind>.<champ>, champ `choisir` à 0', () => {
+    const DATE: MiniInput = { id: 'date', label: 'Date', def: 20470 };
+    const s = (): MiniSpec => ({ title: 'T', cta: '', inputs: [DETTE, ST, DATE], run: () => ({ head: ['', ''], rows: [] }) });
+    expect(horsExemple(['k'], s, ['en'], { date: '2026-01-15', st: 'HH' })).toEqual([]);
+    expect(horsExemple(['k'], s, ['en'], { st: 3 })).toEqual([]);
+    expect(horsExemple(['k', 'j'], s, ['en'], { dette: 30000, 'k.dette': 12000, 'j.dette': 12000 })).toEqual([]);
+    expect(horsExemple(['k', 'j'], s, ['en'], { dette: 12000, 'j.dette': 5000 })).toEqual(['j.dette (en) : def 12000 ≠ params.exemple.valeurs.j.dette = 5000']);
+  });
   it('specs du site : def = params.exemple.valeurs.<champ>', async () => {
     const m = await vi.importActual<{ getSpec: (k: string, l: string) => MiniSpec; KINDS?: () => string[] }>('../src/lib/mini-specs');
-    const P = (await import('../src/data/params-2026.json')).default as { exemple?: { valeurs?: Record<string, number> } };
+    const P = (await import('../src/data/params-2026.json')).default as unknown as { exemple?: { valeurs?: Record<string, unknown> } };
     const { LANG_TAGS } = await import('../src/data/site-config');
     // Site d'avant le 2026-11-26 : mini-specs sans KINDS → ajouter `export const KINDS = () => Object.keys(SPECS);`.
     expect(m.KINDS, 'src/lib/mini-specs.ts : exporter KINDS').toBeTypeOf('function');

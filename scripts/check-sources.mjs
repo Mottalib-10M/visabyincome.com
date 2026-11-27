@@ -4,7 +4,9 @@
  *
  * Lit toutes les URL externes du code source (paramètres, pages, composants — hors schema.org, polices,
  * outils Google/Bing, réseaux sociaux, exemples) et les ouvre une à une.
- * Échoue sur les liens MORTS : 404, 410, ou page « introuvable » servie avec un code 200 (le SEPE
+ * Échoue sur les liens MORTS : 404, 410, ou page « introuvable » servie avec un code 200 (2026-11-27 : tout autre 4xx,
+ * mur de cookies compris, est « bloqué aux robots » ; motif Normattiva « ~art120-quater » refusé ; reports/ non lu ; les
+ * injoignables ont un dernier essai à la fin) (le SEPE
  * répond 200 avec « No encontrada »). Signale sans bloquer les liens INJOIGNABLES (5xx, connexion
  * refusée, délai : panne du serveur, pas du lien — le SEPE était en 503 le 2026-09-18) et BLOQUÉS
  * aux robots (403, 429) : à revérifier à la main avant de conclure.
@@ -42,9 +44,11 @@ async function* walk(d) {
     // d'usage des URL d'exemple (« https://domaine », « http://x ») qui
     // ressortaient comme des sources mortes du site. Un controle qui signale
     // ses propres lignes d'aide apprend a ignorer ses avertissements.
+    // `reports` (2026-11-27, défaut 25) : copies de sources, journaux et rapports d'agents, jamais servis ; une URL
+    // morte recopiée dans un rapport faisait échouer le site.
     // Réponses brutes d'API mises en cache ou en échantillon (cache, raw, brut, samples, fixtures) :
     // les URL qu'elles contiennent viennent de l'API, le site ne les cite pas (vin-decoder, 2026-10-16).
-    if (e.isDirectory()) { if (!/node_modules|dist|out|_archives|scripts|\.astro|\.git|^(?:[\w-]*[-_])?(cache|raw|brut|samples?|fixtures|__fixtures__|snapshots?)$/.test(e.name)) yield* walk(p); }
+    if (e.isDirectory()) { if (!/node_modules|dist|out|_archives|scripts|^reports$|\.astro|\.git|^(?:[\w-]*[-_])?(cache|raw|brut|samples?|fixtures|__fixtures__|snapshots?)$/.test(e.name)) yield* walk(p); }
     else if (/[.-](raw|brut|sample|samples|cache)\.json$/.test(e.name)) continue;
     // Le HTML compte : un site écrit à la main n'a ni .astro ni .tsx, et ses
     // sources officielles ne vivent que là. Sans cette extension, le contrôle
@@ -105,15 +109,23 @@ if (process.argv.includes('--liste')) {
   process.exit(0);
 }
 
+// Normattiva (2026-11-27, défaut 33) : « ~art120-quater » (tiret) n'existe pas ; le site sert alors l'article de BASE en
+// 200, sans erreur. La forme juste est « ~art120quater ». Vu au motif de l'URL, sans réseau.
+const NORMATTIVA_TIRET = /normattiva\.it\/.*~art\d+-(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|nonies|decies)\b/i;
 const NOT_FOUND = /(page not found|no encontrada|página no encontrada|pagina niet gevonden|seite nicht gefunden|page introuvable|404 not found|error 404)/i;
 const dead = [], blocked = [], down = [];
+for (const u of [...urls]) if (NORMATTIVA_TIRET.test(u)) { dead.push(`motif Normattiva « -${u.match(NORMATTIVA_TIRET)[0].split('-').pop()} » (Normattiva sert l'article de base) : écrire « ~art120quater », sans tiret ${u}`); urls.delete(u); }
+// Mur de cookies ou de robots (2026-11-27, défaut 23 : bmi.bund.de répondait 400 avec sa page de consentement) : la page
+// existe, le robot est refusé. Seuls 404 et 410 (ou « introuvable » en 200) disent qu'une source est morte.
+const MUR = /(cookie|consent|captcha|cloudflare|access denied|zugriff verweigert|robot|bot detection|enable javascript)/i;
+const mort = (s) => s === 404 || s === 410;
 // 6 requêtes à la fois et un second essai : lancées toutes ensemble, l'ASPCA, le RHS ou
 // Missouri Botanical Garden coupaient des connexions et une source vivante passait pour
 // injoignable (plantcare101.com, 2026-10-04 : de 6 à 51 « injoignables » selon l'essai, 0 en réalité).
 const check = async (u, essai = 1) => {
   try {
     const r = await fetch(u, { redirect: 'follow', signal: AbortSignal.timeout(30000), headers: { 'user-agent': 'Mozilla/5.0 (check-sources)' } });
-    const body = r.ok ? (await r.text()).slice(0, 4000) : '';
+    const body = (await r.text().catch(() => '')).slice(0, 4000);
     // 429 : le serveur limite la cadence (Clemson HGIC) ; on patiente puis on réessaie une fois.
     if (r.status === 429 && essai < 2) { await new Promise((ok) => setTimeout(ok, 5000)); return check(u, 2); }
     // 406 : refus du client robot (uber.com, 2026-10-04 : 406 au script, 200 dans un navigateur).
@@ -121,6 +133,7 @@ const check = async (u, essai = 1) => {
     // compris, curl en navigateur aussi ; us-vital-records, 2026-10-24) : à revérifier à la main.
     if (r.status === 403 || r.status === 405 || r.status === 406 || r.status === 429) blocked.push(`${r.status} ${u}`);
     else if (r.status >= 500) { if (essai < 2) return check(u, 2); down.push(`${r.status} ${u}`); }
+    else if (r.status >= 400 && !mort(r.status)) blocked.push(`${r.status}${MUR.test(body) ? ' (mur de cookies ou de robots)' : ''} ${u}`);
     else if (r.status >= 400) {
       // 404 au robot, 200 au navigateur : tax.ohio.gov renvoie 404 à tout client qui ne se présente
       // pas comme un navigateur (9 pages vivantes signalées mortes, taxratesbystate.com, 2026-10-06).
@@ -143,10 +156,11 @@ const check = async (u, essai = 1) => {
         const s = +stdout;
         if (s >= 200 && s < 400) return;
         if (s === 403 || s === 405 || s === 429) return void blocked.push(`${s} ${u}`);
-        if (s >= 400 && s < 500) return void dead.push(`${s} ${u}`);
+        if (mort(s)) return void dead.push(`${s} ${u}`);
+        if (s >= 400 && s < 500) return void blocked.push(`${s} ${u}`);
       } catch {}
     }
-    if (essai < 2) return check(u, 2); down.push(`${e.name === 'TimeoutError' ? 'délai' : 'connexion'} ${u}`);
+    if (essai < 2) return check(u, 2); down.push(`${e.name === 'TimeoutError' ? 'délai' : `connexion (${e.cause?.code || e.message})`} ${u}`);
   }
 };
 // Une requête à la fois par serveur, six serveurs en parallèle : le Missouri Botanical Garden
@@ -168,9 +182,15 @@ await Promise.all(Array.from({ length: 6 }, async () => { while (hotes.length) {
   // Défaut ajouté pendant ce test (par lui ou par un autre en parallèle) : rien n'est gardé, la source sera redemandée.
   const n = defauts(); delete vivantes[u]; await check(u); if (defauts() === n) vivantes[u] = Date.now();
 } } }));
+// Un nouvel essai des injoignables, à la fin et un par un (2026-11-27, défaut 25) : une panne de quelques minutes ou une
+// coupure sous la charge ne doit pas rester signalée. Celles qui répondent sont retirées (et gardées comme vivantes).
+if (down.length) {
+  await new Promise((ok) => setTimeout(ok, Number(process.env.CHECK_SOURCES_PAUSE_MS ?? 5000)));
+  for (const ligne of down.splice(0)) { const u = ligne.split(' ').pop(); const n = defauts(); await check(u, 2); if (defauts() === n) vivantes[u] = Date.now(); }
+}
 try { mkdirSync(dirname(CACHE), { recursive: true }); writeFileSync(CACHE, JSON.stringify(vivantes)); } catch {}
 console.log(`check-sources: ${urls.size} source(s)${enCache ? ` (${enCache} vivante(s) il y a moins de ${TTL / 3600e3} h, non redemandée(s))` : ''}, ${dead.length} morte(s), ${down.length} injoignable(s), ${blocked.length} bloquée(s) aux robots`);
 dead.forEach((d) => console.log('  ✗ ' + d));
-down.forEach((d) => console.log('  ~ ' + d + '  (serveur en panne ? à revérifier)'));
+down.forEach((d) => console.log('  ~ ' + d + '  (injoignable après 3 essais : serveur en panne ? à revérifier)'));
 blocked.forEach((d) => console.log('  ? ' + d + '  (à vérifier à la main)'));
 process.exit(dead.length ? 1 : 0);
