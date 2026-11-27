@@ -1,0 +1,21 @@
+01 / → /en/
+02 menu ☰ ouvert (rubriques dépliées)
+01 même page, replis ouverts (« 01-accueil-replis-… »)
+03 /en/spain-digital-nomad-visa/
+03 même page, replis ouverts (« 03-en-spain-digital-nomad-visa-replis-… »)
+04 /en/portugal-d7-visa/
+04 même page, replis ouverts (« 04-en-portugal-d7-visa-replis-… »)
+05 /en/best-places-to-retire-to-in-the-world/
+05 même page, replis ouverts (« 05-en-best-places-to-retire-to-in-the-world-replis-… »)
+06 /en/how-to-move-to-spain/
+06 même page, replis ouverts (« 06-en-how-to-move-to-spain-replis-… »)
+07 /en/method/
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+08 /en/spain-digital-nomad-visa/ (gestes : taper=#o-spain-digital-nomad-visa-es_dnv-p=3 · cliquer=[data-choix="2026"] · taper=#o-spain-digital-nomad-visa-es_dnv-r=3500)
+08 même page, replis ouverts (« 08-en-spain-digital-nomad-visa-3-2026-3500-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+09 /en/ (gestes : taper=#accueil-match-r=2600 · taper=#accueil-match-p=1 · taper=#accueil-match-a=24 · cliquer=[data-choix="1"])
+09 même page, replis ouverts (« 09-en-2600-1-24-1-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+10 /en/portugal-d7-visa/ (gestes : taper=#o-portugal-d7-visa-pt_d7-r=1500 · taper=#o-portugal-d7-visa-pt_d7-p=2)
+10 même page, replis ouverts (« 10-en-portugal-d7-visa-1500-2-replis-… »)

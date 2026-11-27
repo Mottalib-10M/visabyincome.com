@@ -121,3 +121,26 @@ Détail et décisions : `synthese.md`.
 - `_trame/_template/src/components/ui/NumberField.tsx` l. 36 : `pr-14` fixe, l'unité recouvre le nombre (contourné ici).
 - `_trame/test-naif/captures.mjs` l. 133 : taper une valeur égale au défaut = anomalie « écran inchangé », sortie 1.
 - Composant de résultat des mini-outils : le seuil est le gros chiffre, le verdict une ligne grise (les 3 testeurs).
+
+## Portage des correctifs D, D3 et D4 de la factory, puis tour 02 (2026-11-27)
+
+- **Fusion à trois voies** (base : `banc-D/_trame` au commit 6bc88c2 ; trame : `_trame` HEAD d85355f) : 30 fichiers de `_template`
+  (lib, composants, tests 27, 27b, 27c, scripts de contrôle). Conflits : NumberField (version trame), MiniSimAutonome
+  (marge d'unité de la trame, même formule que 66cd81d), PageLayout (celui du site gardé, il a déjà `hero`).
+  `check:statique` complété (check-charte, check-reste-autre-site, relever-statique). Pas de `<Exemple>` : aucune page
+  n'a de texte d'exemple chiffré sous l'outil.
+- **Specs** (25 outils) : `reponse` en gros (« No, €163 short », « Yes, €120 to spare »), seuil en ligne secondaire ;
+  une étape suivante par issue (consulat, UGE, MDEC, portail u.ae… tirées des sources déjà lues dans
+  params-2026.json ; « compare » sinon) ; `memeEnsuite` sur es_dnv, es_nlv, my_dr (l'option ne change que le montant) ;
+  `decisif` sur l'année (es_dnv), la période (es_nlv), « Away for work? » (es_lt), activité IFICI, « retired? » (MX) ;
+  `dateExemple` sur les dates (TIE −10 j, renouvellement −300 j, longue durée −1 400 j) ; barèmes passés dans Details.
+- **Reproches du tour 01 traités** : réponse en gros (1) ; exemple sans « Yes » (2, verdict tu de la trame) ; Espagne :
+  verdict sur la ligne 12 mois, ligne 2027, conditions hors revenu sous le résultat (3) ; foyer compté d'une seule façon
+  (« People moving, you included », clé `vbi-foyer`, D7 « Of whom children under 18 ») (4) ; accueil « 2 of the 6
+  remote-work visas » + « 6 more visas are for pensions » ; lien « Not working? … (no work allowed) » ; chemin de
+  fichier retiré de /en/method/.
+- Contrôles : build, tsc 0, vitest 157/157, check:statique sortie 0 ; check-puis-captures sortie 0 (91 images, 0 erreur JS).
+- **Tour 02** (`reports/test-naif-2026-11-27-tour02`, version 9e580da) : 7,33 / 8,00 / 7,00 (tour 01 : 7,33 / 7,00 / 7,00).
+  Reproches restants : exemple pré-rempli sans réponse (« il manque un bouton », trame) ; Espagne : écart 2027 non chiffré,
+  « Yes » de l'accueil sans réserve 2027 ; sigles (AIMA, IFICI, DTV…).
+- **D6 non porté** (arrivé après les captures). Aucune correction après le tour (consigne).
