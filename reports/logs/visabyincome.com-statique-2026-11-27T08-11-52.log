@@ -1,0 +1,114 @@
+
+> visabyincome.com@0.1.0 check:statique
+> python3 scripts/check-code.py . && npm run build && npx --no-install tsc --noEmit && npx vitest run && node scripts/typo-nbsp.mjs dist --check && node scripts/check-legal.mjs && python3 scripts/check-seo.py . && python3 scripts/check-unique.py . && python3 scripts/check-trame.py . && python3 scripts/check-liens.py . && node scripts/check-sources.mjs . && python3 scripts/check-simulateurs.py . && python3 scripts/check-hreflang.py . && python3 scripts/check-anglais.py . && python3 scripts/check-portefeuille.py . && python3 scripts/check-cookies.py . && node scripts/check-droits.mjs . && node scripts/check-copie.mjs . && python3 scripts/check-regles.py . && python3 scripts/check-motcle.py .
+
+check-code : 0 défaut (barre en bas, formateurs, tests sur dist/)
+
+> visabyincome.com@0.1.0 build
+> astro build && node scripts/typo-nbsp.mjs && python3 scripts/check-snippets.py dist
+
+08:11:55 [types] Generated 37ms
+08:11:55 [build] output: "static"
+08:11:55 [build] mode: "static"
+08:11:55 [build] directory: /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/visabyincome.com/dist/
+08:11:55 [build] Collecting build info...
+08:11:55 [build] ✓ Completed in 67ms.
+08:11:55 [build] Building static entrypoints...
+08:11:57 [vite] ✓ built in 1.61s
+08:11:57 [vite] ✓ built in 853ms
+08:11:57 [build] Rearranging server assets...
+
+ generating static routes 
+08:11:57   ├─ /404.html (+14ms) 
+08:11:57   ├─ /embed/visa-income-checker/index.html (+22ms) 
+08:11:57   ├─ /en/about/index.html (+36ms) 
+08:11:58   ├─ /en/contact/index.html (+8ms) 
+08:11:58   ├─ /en/cookies/index.html (+11ms) 
+08:11:58   ├─ /en/editorial-policy/index.html (+5ms) 
+08:11:58   ├─ /en/legal-notice/index.html (+6ms) 
+08:11:58   ├─ /en/method/index.html (+6ms) 
+08:11:58   ├─ /en/privacy/index.html (+5ms) 
+08:11:58   ├─ /en/widget/index.html (+4ms) 
+08:11:58   ├─ /en/best-places-to-retire-to-in-the-world/index.html (+19ms) 
+08:11:58   ├─ /en/how-to-move-to-spain/index.html (+7ms) 
+08:11:58   ├─ /en/remote-work-visa/index.html (+9ms) 
+08:11:58   ├─ /en/residency-in-spain/index.html (+11ms) 
+08:11:58   ├─ /en/spain-digital-nomad-visa/index.html (+7ms) 
+08:11:58   ├─ /en/spain-non-lucrative-visa/index.html (+7ms) 
+08:11:58   ├─ /en/portugal-d7-visa/index.html (+7ms) 
+08:11:58   ├─ /en/portugal-digital-nomad-visa/index.html (+9ms) 
+08:11:58   ├─ /en/spain-permanent-residence/index.html (+5ms) 
+08:11:58   ├─ /en/italy-digital-nomad-visa/index.html (+5ms) 
+08:11:58   ├─ /en/italy-elective-residence-visa/index.html (+5ms) 
+08:11:58   ├─ /en/residence-card-in-spain/index.html (+5ms) 
+08:11:58   ├─ /en/croatia-digital-nomad-visa/index.html (+5ms) 
+08:11:58   ├─ /en/spain-beckham-law/index.html (+6ms) 
+08:11:58   ├─ /en/thailand-retirement-visa/index.html (+5ms) 
+08:11:58   ├─ /en/malaysia-digital-nomad-visa/index.html (+4ms) 
+08:11:58   ├─ /en/nhr-portugal/index.html (+5ms) 
+08:11:58   ├─ /en/thailand-elite-visa/index.html (+5ms) 
+08:11:58   ├─ /en/mexico-permanent-residency/index.html (+5ms) 
+08:11:58   ├─ /en/portugal-residency/index.html (+3ms) 
+08:11:58   ├─ /en/thailand-dtv-visa/index.html (+4ms) 
+08:11:58   ├─ /en/mexican-temporary-resident-visa/index.html (+4ms) 
+08:11:58   ├─ /en/portugal-immigration/index.html (+3ms) 
+08:11:58   ├─ /en/dubai-residence-visa/index.html (+5ms) 
+08:11:58   ├─ /en/index.html (+8ms) 
+08:11:58   ├─ /index.html (+6ms) 
+08:11:58 ✓ Completed in 333ms.
+
+08:11:58 [build] ✓ Completed in 2.85s.
+08:11:58 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+08:11:58 [build] 36 page(s) built in 2.95s
+08:11:58 [build] Complete!
+typo-nbsp: 0 espace(s) rendue(s) insécable(s) dans 0 page(s)
+check-snippets : 27 pages indexables, titres 50-60, descriptions 150-160, ordre des mots et unicite conformes
+
+ RUN  v4.1.12 /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/visabyincome.com
+
+
+ Test Files  6 passed (6)
+      Tests  109 passed (109)
+   Start at  08:12:03
+   Duration  1.00s (transform 1.68s, setup 0ms, import 2.72s, tests 575ms, environment 1ms)
+
+typo-nbsp: 0 espace(s) à corriger dans 0 page(s)
+typo-nbsp: 0 décimale(s) avec un point dans une langue à virgule
+typo-nbsp: 0 pourcentage(s) écrit(s) mal placé(s) : « 20 % » là où la langue écrit « 20% », ou après le nombre en turc, qui écrit « %20 » (souvent dans un composant React : corriger la source)
+typo-nbsp: 0 mot(s) français sans accent ou avec un accent faux
+Identité légale complète, aucune mention provisoire.
+. : 27 pages indexables, 0 à corriger
+
+. : 27 pages comparées, 0 paire(s) trop proches, 0 question(s) recyclée(s)
+
+. : 35 pages, 0 à corriger, 0 question(s) de FAQ recyclée(s)
+. : 39 pages, 0 cible(s) morte(s), 0 lien(s) a corriger, 0 route(s) vide(s)
+check-sources: 30 source(s) (30 vivante(s) il y a moins de 24 h, non redemandée(s)), 0 morte(s), 0 injoignable(s), 0 bloquée(s) aux robots
+   (avertissement) /en/ : liste courte réglée d'avance (accueil-match-t) dans « match » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/malaysia-digital-nomad-visa/ : liste courte réglée d'avance (o-malaysia-digital-nomad-visa-my_dr-mo) dans « my_dr » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/nhr-portugal/ : liste courte réglée d'avance (o-nhr-portugal-pt_ifici-ya) dans « pt_ifici » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/portugal-immigration/ : liste courte réglée d'avance (o-portugal-immigration-pt_cal-ya) dans « pt_cal » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/residence-card-in-spain/ : liste courte réglée d'avance (o-residence-card-in-spain-es_tie-ya) dans « es_tie » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/spain-beckham-law/ : liste courte réglée d'avance (o-spain-beckham-law-es_beckham-ya) dans « es_beckham » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/spain-digital-nomad-visa/ : liste courte réglée d'avance (o-spain-digital-nomad-visa-es_dnv-y) dans « es_dnv » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/spain-non-lucrative-visa/ : liste courte réglée d'avance (o-spain-non-lucrative-visa-es_nlv-mo) dans « es_nlv » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+. : 25 page(s) de contenu, 0 sans simulateur, 0 défaut(s) d'outil (doublon, citation)
+. : 27 pages, 0 avec hreflang, 0 à corriger
+. : site anglophone, contrôle sans objet.
+check-portefeuille : 0 paragraphe(s) copiés, 0 site(s) du portefeuille liés, 59 sites comparés.
+check-cookies : 0 défaut (37 pages, Clarity sur 0, GA4 sur 0, langues en)
+check-droits : 35 page(s) lues dans dist ; licences citées : aucune ; workflow planifié : non
+  (a) liens soumis à autorisation (citer l’organisme sans lien : titre, adresse en texte, date) : 0
+  (b) relais juridique présenté comme officiel (lien vers le texte officiel, ou « relais non officiel ») : 0
+  (c) copie web.archive.org présentée comme officielle (écrire « copie archivée du JJ/MM/AAAA ») : 0
+  (d) attribution de licence absente du pied de page : 0
+  (e) promesse de mise à jour sans workflow planifié (écrire « lu le JJ/MM/AAAA, mise à jour manuelle ») : 0
+check-droits : 0 défaut
+check-copie : sans objet (pas de data/textes-sources/*.txt)
+  trame        ok         site le plus proche : companysetupcost.com (build local) (50 % de blocs en commun)
+  chiffres     ok         date de mise à jour visible · 6 source(s) officielle(s) liée(s)
+  credibilite  ok         À propos lié · méthode liée
+  reseau       ok         liens vers : aucun site du portefeuille
+  publicite    ok         0 emplacement(s) publicitaire(s) sur l’accueil
+check-regles : 327 accueils comparés, 0 règle(s) KO ou à revoir
+check-motcle : 0/25 page(s) où le terme-clé du titre manque {}

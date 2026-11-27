@@ -1,0 +1,9 @@
+
+> visabyincome.com@0.1.0 check:navigateur
+> $HOME/Documents/GitHub/_trame/avec-verrou-playwright.sh sh -c 'node scripts/check-layout.mjs . && node scripts/check-url-propre.mjs . && node scripts/check-premier-ecran.mjs . && node scripts/check-nombres.mjs . && node scripts/check-contraste.mjs . && node scripts/check-saisie.mjs .'
+
+check-layout: 27 pages × 4 largeurs, 0 défaut(s)
+check-url-propre: 27 page(s) du sitemap, 0 défaut(s)
+✗ /en/
+   - ordinateur : premier champ à 487 px (limite 461)
+check-premier-ecran : 1 page(s) fautive(s) sur 25 page(s) à simulateur (27 pages lues)

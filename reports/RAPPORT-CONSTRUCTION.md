@@ -95,3 +95,29 @@ Page officielle en ligne et présentée comme service courant, lue ce jour : ES 
 - `check-simulateurs.py` : l'avertissement « liste courte réglée d'avance » vise aussi les listes d'année ou de durée (valeur d'exemple légitime) et ignore un oui / non décisif réglé sur « Yes » (« Is your work in tech? » n'était pas signalé).
 - Champ `choisir` : la valeur 0 sert de « vide », donc une liste oui / non codée 0 / 1 (`YESNO`) ne peut pas devenir un choix à boutons sans renuméroter ses options.
 - `diariodarepublica.pt` : pages de détail vides sans JavaScript ; seul le PDF de `files.diariodarepublica.pt/1s/<année>/<mois>/<numéro>00/<pages>.pdf` se lit (le numéro du journal et les pages se trouvent par le sommaire du jour).
+
+## Phase de test — tour 01 unique (2026-11-27, reprise après coupure)
+
+**Validé** (`check-test-naif.py` : 0 défaut). Version testée : 66cd81d. Dossier : `reports/test-naif-2026-11-26-tour01/`.
+
+| Testeur (opus) | Clarté | Facilité | Utilité |
+|---|---|---|---|
+| 1 cœur de cible, Espagne nomade, 3 pers., 3 500 € | 7 | 7 | 7 |
+| 2 jeune impatient, accueil, 2 600 €, seul | 8 | 8 | 7 |
+| 3 senior, Portugal D7, couple, 1 500 € | 7 | 6 | 7 |
+| Moyenne | 7,3 | 7,0 | 7,0 |
+
+Reprise : le passage 02 (nuit du 26/11) était bien sorti à 0 sur 41a22f7, mais ses captures montraient l'unité
+« €/month » par-dessus le dernier chiffre tapé (marge `pr-14` fixe de la trame). Corrigé (66cd81d, NumberField et
+MiniSimAutonome), passage 03 sorti à 1 (gestes `ad=1` et `ch=0` égaux aux valeurs par défaut → « écran inchangé »),
+passage 04 sans ces deux gestes : sortie 0, 93 images, 0 erreur JS. Résultats des 3 cas conformes au PLAN-TEST.
+
+Trois reproches principaux (non corrigés, consigne de l'éditeur : un seul tour) : (1) pages pays : seuil en gros,
+verdict en petit ; (2) exemple pré-rempli qui affiche des « Yes » sous « Enter your own details » ; (3) conditions
+hors revenu, seuil 2027 et seuil « 12 mois » de l'Espagne cachés dans les replis ; aussi foyer compté de deux façons.
+Détail et décisions : `synthese.md`.
+
+### Défauts de factory vus au test
+- `_trame/_template/src/components/ui/NumberField.tsx` l. 36 : `pr-14` fixe, l'unité recouvre le nombre (contourné ici).
+- `_trame/test-naif/captures.mjs` l. 133 : taper une valeur égale au défaut = anomalie « écran inchangé », sortie 1.
+- Composant de résultat des mini-outils : le seuil est le gros chiffre, le verdict une ligne grise (les 3 testeurs).

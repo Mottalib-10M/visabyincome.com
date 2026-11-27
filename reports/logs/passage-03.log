@@ -1,0 +1,10 @@
+1/3 check:statique → /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/visabyincome.com/reports/logs/visabyincome.com-statique-2026-11-27T08-11-52.log
+2/3 check:navigateur (sous verrou) → /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/visabyincome.com/reports/logs/visabyincome.com-navigateur-2026-11-27T08-30-20.log
+port libre : 62465
+3/3 captures → /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/visabyincome.com/reports/logs/visabyincome.com-captures-2026-11-27T08-30-20.log
+captures : / → /en/, déjà capturée : ignorée
+captures : /en/ → /en/, déjà capturée : ignorée
+découpe : pages coupées au plafond : 01-accueil-replis, 03-en-spain-digital-nomad-visa-replis, 04-en-portugal-d7-visa-replis, 05-en-best-places-to-retire-to-in-the-world-replis, 06-en-how-to-move-to-spain-replis, 07-en-method, 08-en-spain-digital-nomad-visa-3-3500-replis, 09-en-2600-1-24-1-replis, 10-en-portugal-d7-visa-1500-1-0-replis
+découpe : 93 image(s), 0 vide(s) retirée(s)
+captures : 21 écran(s) de départ dans /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/visabyincome.com/reports/test-naif-2026-11-26-tour01/captures · en-GB Europe/London · erreurs JS : 0 · ANOMALIES : geste « taper=#o-portugal-d7-visa-pt_d7-ad=1 » : écran inchangé | geste « taper=#o-portugal-d7-visa-pt_d7-ch=0 » : écran inchangé
+exit=1
