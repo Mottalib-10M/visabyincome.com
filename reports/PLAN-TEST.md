@@ -3,42 +3,39 @@
 Site monde, anglais seul. Port **6527**. `--langue=en-GB` (montants au format en-GB), `--site=visabyincome.com`.
 Version à tester : le commit courant (`git rev-parse --short HEAD`, à écrire dans `version.txt`).
 
-## Commande (un seul passage, sous le verrou)
+## Commande (un seul passage, sous le verrou) — mise à jour du 2026-11-27 (portage D, D3, D4)
 
 ```
-bash ~/Documents/GitHub/_trame/test-naif/check-puis-captures.sh \
-  ~/Documents/GitHub/a-publier/Mottalib-10M/visabyincome.com 6527 \
-  ~/Documents/GitHub/a-publier/Mottalib-10M/visabyincome.com/reports/test-naif-AAAA-MM-JJ/captures \
+S=~/Documents/GitHub/a-publier/Mottalib-10M/visabyincome.com
+bash ~/Documents/GitHub/_trame/test-naif/check-puis-captures.sh "$S" auto "$S/reports/test-naif-AAAA-MM-JJ-tourNN/captures" \
   --langue=en-GB --site=visabyincome.com \
   / /en/ /en/spain-digital-nomad-visa/ /en/portugal-d7-visa/ /en/best-places-to-retire-to-in-the-world/ /en/how-to-move-to-spain/ /en/method/ \
-  --neuf '/en/spain-digital-nomad-visa/|taper=#o-spain-digital-nomad-visa-es_dnv-p=3|taper=#o-spain-digital-nomad-visa-es_dnv-r=3500' \
-  --neuf '/en/|taper=#accueil-match-r=2600|taper=#accueil-match-p=1|taper=#accueil-match-a=24|choisir=#accueil-match-t=1' \
-  --neuf '/en/portugal-d7-visa/|taper=#o-portugal-d7-visa-pt_d7-r=1500|taper=#o-portugal-d7-visa-pt_d7-ad=1|taper=#o-portugal-d7-visa-pt_d7-ch=0'
+  --neuf '/en/spain-digital-nomad-visa/|taper=#o-spain-digital-nomad-visa-es_dnv-p=3|cliquer=[data-choix="2026"]|taper=#o-spain-digital-nomad-visa-es_dnv-r=3500' \
+  --neuf '/en/|taper=#accueil-match-r=2600|taper=#accueil-match-p=1|taper=#accueil-match-a=24|cliquer=[data-choix="1"]' \
+  --neuf '/en/portugal-d7-visa/|taper=#o-portugal-d7-visa-pt_d7-r=1500|taper=#o-portugal-d7-visa-pt_d7-p=2'
 ```
 
 ## Gestes
 
 - Montant : `taper=#<id>=<valeur>`. Identifiants : accueil `#accueil-match-<champ>` ; pages `#o-<slug>-<outil>-<champ>`
-  (ex. `#o-thailand-retirement-visa-th_oa-a`). Les lire dans `dist/en/<slug>/index.html` (`id="o-…"`).
-- Liste (année, mois, durée, « Where the money comes from ») : `choisir=#<id>=<valeur>`.
-- **Choix décisifs = boutons, rien de réglé d'avance** : `cliquer=[data-boutons] button:nth-of-type(N)`. Tant qu'aucun
-  bouton n'est choisi, l'outil affiche « Choose … » à la place du résultat. Pages concernées :
-  `/en/how-to-move-to-spain/` (4 boutons : salary / freelance / pension / savings), `/en/portugal-residency/` (2),
-  `/en/residency-in-spain/` (2 : Non-lucrative / Digital nomad), `/en/croatia-digital-nomad-visa/` (2 : police / embassy),
-  `/en/malaysia-digital-nomad-visa/` (2 : tech / autre).
-- Replis : chaque page a sa capture « -replis » ; `ouvrir=<css>` pour un repli précis (ex. le repli « Sources » de l'outil).
+  (lire dans `dist/en/<slug>/index.html`, `id="o-…"`).
+- Choix de 5 options au plus (oui / non, année 2026 / 2027, source du revenu, permis, lieu de la demande, tech) :
+  boutons `cliquer=[data-choix="<valeur>"]` (un seul outil par page). Restent des listes (`choisir=#<id>=<valeur>`) :
+  mois, années de 2019 à 2027, durée du pass malaisien (`liste: true`).
+- Foyer : une seule question sur tout le site, « People moving, you included » (`-p`) ; le D7 ajoute « Of whom children
+  under 18 » (`-ch`).
+- Taper la valeur déjà affichée (p = 2 du D7) : avertissement, pas anomalie (D4).
 
 ## Un cas par persona (valeurs tapées après `--neuf`)
 
 | # | Persona | Sa question | Page et gestes | Ce que l'écran doit montrer (calculé à la main) |
 |---|---|---|---|---|
-| 1 | Cœur de cible, 45 ans, salariée britannique en télétravail pour une société de Londres, mariée, 1 enfant, 3 500 € par mois, aucune connaissance du sujet | « Can the three of us move to Spain on my salary? » | `/en/spain-digital-nomad-visa/` : People = 3, income = 3500 (année 2026 laissée) | « Your income is below the threshold », 3 663 € par mois (2 442 + 915,75 + 305,25) ; Missing 163 € ; ligne « over 12 months » 4 273,50 € |
-| 2 | Pressé, 24 ans, développeur indépendant, seul, 2 600 € par mois, clients à l'étranger | « Where can I go with what I earn? » | `/en/` : income = 2600, people = 1, age = 24, « Where the money comes from » = Remote work (valeur 1) | « 2 of 6 » : Italy (475 € to spare) et Spain (158 € to spare) atteints ; Malaysia 133,49 € short, UAE 589,07 € short, Croatia 1 022,50 € short, Portugal 1 080 € short |
-| 3 | Senior méfiant, 61 ans, retraité, lit l'anglais couramment, lentement ; épouse de 59 ans ; pension de 1 500 € par mois ; ne donne pas son e-mail ; ne connaît pas les sigles | « Is my pension enough for the two of us to retire in Portugal? » | `/en/portugal-d7-visa/` : income = 1500, other adults = 1, children = 0 | « Your income reaches the minimum », 1 380 € par mois (920 + 460) ; Margin 120 € ; « To show for 12 months » 16 560 € |
+| 1 | Cœur de cible, 45 ans, salariée britannique en télétravail pour une société de Londres, mariée, 1 enfant, 3 500 € par mois | « Can the three of us move to Spain on my salary? » | `/en/spain-digital-nomad-visa/` : People = 3, 2026, income = 3500 | En gros « No, €163 short » ; dessous « Threshold in 2026: €3,663 a month » ; 12 mois : 4 273,50 €, « no, €773.50 short » ; 2027 : 3 858 €, « no » ; conditions hors revenu ; étape suivante « See which visas… » |
+| 2 | Pressé, 24 ans, développeur indépendant, seul, 2 600 € par mois | « Where can I go with what I earn? » | `/en/` : income = 2600, people = 1, age = 24, bouton « Remote work » | « 2 of the 6 remote-work visas reached » (Italie 475 €, Espagne 158 € de marge) ; « 6 more visas are for pensions and savings » ; étape suivante vers la page Italie |
+| 3 | Senior méfiant, 61 ans, retraité, épouse de 59 ans, pension de 1 500 € par mois | « Is my pension enough for the two of us to retire in Portugal? » | `/en/portugal-d7-visa/` : income = 1500, people = 2 | En gros « Yes, €120 to spare » ; « Minimum for your household: €1,380 a month » ; « Over 12 months your income must add up to €16,560 » ; étape suivante : consulat, puis AIMA |
 
-Dire dans la consigne de chaque testeur quelles captures sont les siennes et ce qui a été tapé. Avant de lancer les
-testeurs : relire soi-même les trois captures de cas (le résultat doit avoir changé par rapport à l'exemple du couple
-à 4 000 €), et dire que les pages 1 à 7 du parcours sont capturées AVANT toute saisie (exemple du couple).
+Dire dans la consigne de chaque testeur quelles captures sont les siennes et ce qui a été tapé ; les pages 1 à 7 du
+parcours sont capturées AVANT toute saisie (exemple du couple).
 
 ## À surveiller pendant le test (non vu en navigateur à ce jour)
 
