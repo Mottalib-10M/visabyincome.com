@@ -41,8 +41,8 @@ function Field({ id, label, value, onChange, unit, max = 1e9, decimals = 0, loca
           onFocus={() => { setRaw(value === 0 ? '' : nombreBrut(value, locale)); setFocused(true); selectPending.current = true; guard.current = true; }}
           onBlur={() => { guard.current = false; setFocused(false); if (value > max) onChange(max); }}
           aria-describedby={over ? `${id}-help` : undefined}
-          className="tabular-nums h-12 w-full rounded-lg border bg-white px-4 pr-14 text-right text-lg focus:outline-none focus:ring-2"
-          style={{ borderColor: C.border, color: C.text }} />
+          className="tabular-nums h-12 w-full rounded-lg border bg-white px-4 text-right text-lg focus:outline-none focus:ring-2"
+          style={{ borderColor: C.border, color: C.text, ...(unit ? { paddingRight: `${unit.length * 0.5 + 1.25}rem` } : {}) }} />
         {unit && <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm" style={{ color: C.muted }} aria-hidden="true">{unit}</span>}
       </div>
       {over && <p id={`${id}-help`} role="status" className="mt-1 text-xs font-medium" style={{ color: C.warn }}>≤ {fmt(max)}{unit ? ` ${unit}` : ''}</p>}
