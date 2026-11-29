@@ -120,7 +120,7 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
             </details>
           )}
         </form>
-        <div aria-live="polite" className="rounded-lg bg-navy-50 p-4">
+        <div aria-live="polite" className="self-start rounded-lg border-t-4 border-accent-500 bg-accent-50 p-4 sm:p-5">
           {attente || !out ? (
             <div data-attente className="rounded-lg border border-dashed border-navy-300 bg-white px-4 py-5 text-center text-sm text-navy-600">
               <p className="font-semibold text-navy-900">{attente?.choisir}</p>
@@ -137,7 +137,7 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
               {/* Verdict tu d'une réponse : le seuil (« Nötig ») seul, sans valeur, n'a pas de sens (point 50). */}
               {!(masque && out.reponse) && <p className="text-sm font-medium text-navy-600">{out.head[0]}</p>}
               {masque
-                ? <p data-verdict-attente className="mt-1 text-base font-semibold text-navy-900">{lib.verdictAttente}</p>
+                ? <p data-verdict-attente className="mt-2 text-lg font-semibold leading-snug text-navy-900">{lib.verdictAttente}</p>
                 : <p className={`tabular-nums mt-1 font-bold text-navy-900 [overflow-wrap:break-word] ${tailleTitre(out.head[1])}`}>{out.head[1]}</p>}
             </>)}
             {out.alert && !masque && <p data-alerte role="note" className="mt-2 border-l-4 border-amber-500 pl-2 text-sm font-semibold text-navy-900">{out.alert}</p>}

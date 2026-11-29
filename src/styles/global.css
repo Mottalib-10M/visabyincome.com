@@ -4,7 +4,7 @@
 @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/fonts/inter-var.woff2') format('woff2'); }
 @theme {
   --color-navy-50: #f8fafc; --color-navy-100: #f1f5f9; --color-navy-200: #e2e8f0; --color-navy-300: #cbd5e1; --color-navy-400: #94a3b8; --color-navy-500: #64748b; --color-navy-600: #475569; --color-navy-700: #334155; --color-navy-800: #1e293b; --color-navy-900: #0f172a; --color-navy-950: #020617;
-  --color-accent-50: #edf9fc; --color-accent-100: #d8f2f9; --color-accent-200: #b0e4f2; --color-accent-300: #7bd3ea; --color-accent-400: #47c1e1; --color-accent-500: #0E7C7B; --color-accent-600: #0B6B6A; --color-accent-700: #095A59; --color-accent-800: #082b34; --color-accent-900: #072128;
+  --color-accent-50: #eef8f7; --color-accent-100: #d6efec; --color-accent-200: #addfda; --color-accent-300: #7cc9c2; --color-accent-400: #3fa9a4; --color-accent-500: #0E7C7B; --color-accent-600: #0B6B6A; --color-accent-700: #095A59; --color-accent-800: #082b34; --color-accent-900: #072128;
   --color-flag-50: #fbf5e6; --color-flag-100: #f5e6c2; --color-flag-500: #F2A65A; --color-flag-600: #D9853A; --color-flag-700: #9A5A1E;
   --color-success: #15803d; --color-warning: #b45309; --color-error: #dc2626;
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
@@ -160,3 +160,9 @@ main:has(:is(.hero, .hero-band, .bandeau, [data-hero])) > [data-fil] + div, main
 main > [data-hero] { margin-top: 0 !important; }
 /* 2026-11-29 (éditeur : couleurs plus agréables et vives, sans éblouir) : en-tête blanc, bandeau bleu-vert lumineux, filet abricot sous le bandeau. */
 main > [data-hero] { border-bottom: 5px solid var(--color-flag-500); }
+/* 2026-11-29 (éditeur : « plus design mais pro et classe, pas un jouet ») : simulateur en carte qui flotte sur le bandeau,
+   fil d'Ariane en petites capitales, réponse dans un panneau teinté à filet. */
+main > [data-fil] ol { font-size: .8rem; text-transform: uppercase; letter-spacing: .07em; }
+main > [data-hero]:has(+ div > article > [data-outil]:first-child) > div, main > [data-hero]:has(+ div > [data-outil]:first-child) > div { padding-bottom: 4.5rem; }
+main > [data-hero] + div > article > [data-outil]:first-child, main > [data-hero] + div > [data-outil]:first-child { position: relative; z-index: 2; margin-top: -3.25rem; }
+[data-outil] > astro-island > .rechner-mini, [data-outil] > .rechner-mini { margin-top: 0; border-color: transparent; box-shadow: 0 18px 40px -18px rgb(9 50 50 / .35), 0 2px 6px rgb(15 23 42 / .06); }
