@@ -19,7 +19,7 @@ export const AUTHOR_DESC: Record<string, string> = {"en": "Radif Partners reads 
  *  declare ici sans page qui le couvre est une declaration fausse. */
 export const KNOWS_ABOUT: Record<string, string[]> = {"en": ["Spain international telework (digital nomad) visa", "Spain non-lucrative residence", "Spanish long-term residence after five years", "Spain's special tax regime for inbound workers (Beckham law)", "Portugal D7 and remote-work residence visas", "Portugal IFICI tax regime", "Italy digital nomad and elective residence visas", "Croatia digital nomad temporary stay", "Malaysia DE Rantau Nomad Pass", "Thailand DTV, O-A retirement visa and Thailand Privilege", "Mexico temporary and permanent residence by economic solvency", "UAE remote work and retirement residence visas"]};
 export const CONTACT_EMAIL = "contact@visabyincome.com";
-export const THEME_COLOR = '#0F4C5C';
+export const THEME_COLOR = '#0E7C7B';
 export const LOGO_SYMBOL = 'VI';
 export const BING_VERIFY_CODE = '';
 export const GOOGLE_VERIFY_CODE = '';
