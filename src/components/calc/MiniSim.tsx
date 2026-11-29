@@ -120,7 +120,8 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
             </details>
           )}
         </form>
-        <div aria-live="polite" className="self-start rounded-lg border-t-4 border-accent-500 bg-accent-50 p-4 sm:p-5">
+        {/* Résultat collant (écran assez haut) : pas de grand vide sous une réponse courte (MASTERFACTORY §17.2). */}
+        <div aria-live="polite" className="self-start [@media(min-width:640px)_and_(min-height:700px)]:sticky [@media(min-width:640px)_and_(min-height:700px)]:top-6 rounded-lg border-t-4 border-accent-500 bg-accent-50 p-4 sm:p-5">
           {attente || !out ? (
             <div data-attente className="rounded-lg border border-dashed border-navy-300 bg-white px-4 py-5 text-center text-sm text-navy-600">
               <p className="font-semibold text-navy-900">{attente?.choisir}</p>
