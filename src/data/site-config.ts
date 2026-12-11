@@ -10,7 +10,7 @@ export const CURRENCY = 'EUR';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026-11-26';
-export const LAST_UPDATED = '2026-11-26';
+export { date as LAST_UPDATED } from './date-maj.json';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"en": "Independent publisher of income-threshold calculators for residence visas that need no investment: digital nomad, non-lucrative, retirement and passive-income visas"};
 export const AUTHOR_DESC: Record<string, string> = {"en": "Radif Partners reads the rule behind every threshold itself: Spain's BOE (Law 14/2013, the 2024 Immigration Regulation, the minimum-wage decrees), Portugal's Diário da República and visa portal, Italian, Mexican and Thai consular sheets, Croatia's interior ministry, Malaysia's MDEC and the UAE government portal. Your browser applies those rules to your income and your household and shows the gap, the fees and the key dates, with the source and the date we read it. We are not a government agency or a migration agent, give no legal advice, sell no application service and ask for no contact details."};
