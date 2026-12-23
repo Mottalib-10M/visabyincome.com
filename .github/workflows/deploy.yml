@@ -9,6 +9,10 @@ on:
     workflows: [update-data]
     types: [completed]
   workflow_dispatch:
+  # Reconstruction les 1er et 2 janvier : le tableau fixe de l'accueil prend alors le seuil espagnol de l'année
+  # (esYearOn, calculé à la date du build) ; le comparateur, lui, bascule déjà seul dans le navigateur.
+  schedule:
+    - cron: '15 6 1,2 1 *'
 
 permissions:
   contents: read
