@@ -83,10 +83,20 @@ describe('Thailand, Mexico, UAE, comparison', () => {
     expect(M.aeRoutes({ ...base, propertyAed: 0, incomeAedYear: 200000, dubai: false }).retired).toBe(true);
   });
   it('comparison list sorts programmes reached first', () => {
-    const m = M.match(4000, 2, 'all', 56);
+    const m = M.match(4000, 2, 'all', 56, '2026-12-01');
     expect(m[0].ok).toBe(true);
     expect(m.find((x) => x.id === 'es-dnv')?.need).toBe(3357.75);
     expect(m.find((x) => x.id === 'mx-pr')?.ageOk).toBe(false);
+  });
+  it('Spain: the 2027 minimum wage applies from 1 January 2027, by the date; 2026 unchanged', () => {
+    expect(M.esYearOn('2026-12-31')).toBe('2026');
+    expect(M.esYearOn('2027-01-01')).toBe('2027');
+    expect(M.esDnv('2026', 1).monthly).toBe(2442);
+    expect(M.esDnv('2026', 2).monthly).toBe(3357.75);
+    expect(M.esDnv('2027', 1).monthly).toBe(2572); // 200% × €1,286 (BOE-A-2026-24189)
+    expect(M.esDnv('2027', 2).monthly).toBe(3536.5);
+    expect(M.match(4000, 2, 'all', 56, '2026-12-31').find((x) => x.id === 'es-dnv')?.need).toBe(3357.75);
+    expect(M.match(4000, 2, 'all', 56, '2027-01-01').find((x) => x.id === 'es-dnv')?.need).toBe(3536.5);
   });
   it('money format', () => {
     expect(M.money(3622.5)).toBe('€3,622.50');

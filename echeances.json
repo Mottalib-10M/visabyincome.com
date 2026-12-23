@@ -1,5 +1,8 @@
 [
   {"page": "/en/portugal-digital-nomad-visa/", "chiffre": "RMMG 2027 (seuil = 4 x RMMG)", "source": "Decreto-Lei, Diário da República (accord de concertation sociale : 970 € annoncés, non encore décrétés au 2026-12-10)", "relireLe": "2026-12-31"},
   {"page": "/en/portugal-d7-visa/", "chiffre": "RMMG 2027 (seuil D7 = 100 % RMMG)", "source": "Decreto-Lei, Diário da República", "relireLe": "2026-12-31"},
-  {"page": "/en/mexican-temporary-resident-visa/", "chiffre": "montants 2027 de la fiche consulaire de Washington (83 640 MXN = 300 x 278,80, salaire minimum 2025)", "source": "consulmex.sre.gob.mx/washington, fiches 2027", "relireLe": "2027-01-20"}
+  {"page": "/en/mexican-temporary-resident-visa/", "chiffre": "montants 2027 de la fiche consulaire de Washington (83 640 MXN = 300 x 278,80, salaire minimum 2025)", "source": "consulmex.sre.gob.mx/washington, fiches 2027", "relireLe": "2027-01-20"},
+  {"page": "/en/spain-non-lucrative-visa/", "chiffre": "IPREM 2027 (seuil = 400 % de l'IPREM, 600 € par mois en 2026)", "source": "BOE, loi de finances ou prorogation", "relireLe": "2027-01-15"},
+  {"page": "/en/croatia-digital-nomad-visa/", "chiffre": "Salaire net moyen servant au seuil 2027 (2,5 × le salaire net moyen)", "source": "Ministère de l'Intérieur croate (mup.gov.hr), Bureau de statistique (dzs.gov.hr)", "relireLe": "2027-02-01"},
+  {"page": "/en/", "chiffre": "Après le 1er janvier 2027 : reconstruire le site (le comparateur bascule seul sur le salaire minimum espagnol 2027, le tableau et le texte fixes de l'accueil se régénèrent au build) ; exemple du site « who arrive in January 2026 » à avancer", "source": "BOE-A-2026-24189 (Real Decreto 1013/2026)", "relireLe": "2027-01-02"}
 ]

@@ -20,6 +20,8 @@ const r2 = (x: number) => Math.round(x * 100) / 100;
 
 /* ---------- Spain ---------- */
 export type EsYear = '2026' | '2027';
+/** Year of the Spanish minimum wage in force on a day: the 2027 wage applies from 1 January 2027 (Royal Decree 1013/2026, BOE no. 288 of 19 November 2026). */
+export const esYearOn = (day: string = new Date().toISOString().slice(0, 10)): EsYear => (day >= '2027-01-01' ? '2027' : '2026');
 /** Spanish minimum wage: monthly amount in 14 payments and the same year spread over 12 months. */
 export function smi(year: EsYear) {
   const m14 = P.es.smi[year].month14;
@@ -178,10 +180,10 @@ export function aeRoutes(o: { age: number; workYears: number; salaryUsdMonth: nu
 
 /* ---------- One list of programmes for the comparison tools (home, remote work, retirement) ---------- */
 export type Kind = 'remote' | 'passive';
-export interface Programme { id: string; country: string; name: string; kind: Kind; page: string; monthlyEur: (people: number) => number | null; minAge?: number; note: string }
+export interface Programme { id: string; country: string; name: string; kind: Kind; page: string; monthlyEur: (people: number, on?: string) => number | null; minAge?: number; note: string }
 const eur = (x: number, c: Exclude<Cur, 'AED'>) => r2(toEur(x, c));
 export const PROGRAMMES: Programme[] = [
-  { id: 'es-dnv', country: 'Spain', name: 'Digital nomad (telework) visa', kind: 'remote', page: 'spain-digital-nomad-visa', monthlyEur: (n) => esDnv('2026', n).monthly, note: '200% of the 2026 minimum wage, more per family member' },
+  { id: 'es-dnv', country: 'Spain', name: 'Digital nomad (telework) visa', kind: 'remote', page: 'spain-digital-nomad-visa', monthlyEur: (n, on) => esDnv(esYearOn(on), n).monthly, note: `200% of the minimum wage: ${money(esDnv('2026', 1).monthly)} in 2026, ${money(esDnv('2027', 1).monthly)} from 1 January 2027; more per family member` },
   { id: 'pt-d8', country: 'Portugal', name: 'Remote work visa', kind: 'remote', page: 'portugal-digital-nomad-visa', monthlyEur: () => (rmmg('2026') as number) * P.pt.d8Multiple, note: '4 × the 2026 minimum wage for the applicant; the total for a family is not stated' },
   { id: 'it-dnv', country: 'Italy', name: 'Digital nomad visa', kind: 'remote', page: 'italy-digital-nomad-visa', monthlyEur: () => r2(itDnvNeed() / 12), note: '3 × €8,500 a year, consulate in London' },
   { id: 'hr-dn', country: 'Croatia', name: 'Digital nomad stay', kind: 'remote', page: 'croatia-digital-nomad-visa', monthlyEur: (n) => hrNomad(12, n - 1).monthly, note: '2.5 × the average net wage, +10% of it per family member' },
@@ -195,9 +197,9 @@ export const PROGRAMMES: Programme[] = [
   { id: 'mx-tr', country: 'Mexico', name: 'Temporary residence', kind: 'passive', page: 'mexican-temporary-resident-visa', monthlyEur: () => eur(P.mx.temp.minIncome, 'MXN'), note: 'MX$83,640 a month over 6 months, or savings' },
 ];
 /** Programmes reached by a monthly income in euros for a household of `people`, sorted by margin. */
-export function match(incomeEur: number, people: number, kind: Kind | 'all', age: number) {
+export function match(incomeEur: number, people: number, kind: Kind | 'all', age: number, on?: string) {
   return PROGRAMMES.filter((p) => kind === 'all' || p.kind === kind).map((p) => {
-    const need = p.monthlyEur(people) ?? 0;
+    const need = p.monthlyEur(people, on) ?? 0;
     const ageOk = p.minAge == null || age >= p.minAge;
     return { ...p, need, ageOk, ok: ageOk && incomeEur >= need, margin: r2(incomeEur - need) };
   }).sort((a, b) => Number(b.ok) - Number(a.ok) || a.need - b.need);

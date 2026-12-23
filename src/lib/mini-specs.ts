@@ -164,7 +164,7 @@ const SPECS: Record<string, () => MiniSpec> = {
     ensuite: COMPARE,
     run: (v) => {
       const remote = v.src <= 2; const n = Math.max(1, Math.round(v.p));
-      const need = remote ? M.esDnv('2026', n).monthly : M.esNlv(n - 1).monthly; const ok = v.r >= need;
+      const need = remote ? M.esDnv(M.esYearOn(), n).monthly : M.esNlv(n - 1).monthly; const ok = v.r >= need;
       const visa = remote ? 'digital nomad visa' : 'non-lucrative visa';
       return { verdict: true, reponse: `${remote ? 'Digital nomad visa' : 'Non-lucrative visa'}: ${ok ? `${m(v.r - need)} to spare` : `${m(need - v.r)} short`}`, head: ['Monthly threshold for your household', m(need)],
         rows: [['Work in Spain allowed', remote ? 'Remote, for clients abroad' : 'No']],
